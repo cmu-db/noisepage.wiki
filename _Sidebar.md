@@ -2,6 +2,7 @@
 * [Home](https://github.com/cmu-db/terrier/wiki)
 
 ### Installation
+* [Installation] (https://github.com/cmu-db/terrier/wiki/Installation)
 
 ### Development
 * [Testing](https://github.com/cmu-db/terrier/wiki/Testing)
