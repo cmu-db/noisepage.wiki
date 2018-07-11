@@ -3,3 +3,5 @@
 
 ## Prerequisites (software)
 * CMake version >= 3.10
+* LLVM 6.0
+
