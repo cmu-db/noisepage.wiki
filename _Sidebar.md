@@ -6,6 +6,6 @@
 ### Development
 
 ### Development Tools
-* [CLion](https://github.com/cmu-db/peloton/wiki/Develop-and-Debug-with-CLion)
-
+* [CLion](https://github.com/cmu-db/terrier/wiki/Develop-and-Debug-with-CLion)
+* [GDB](https://github.com/cmu-db/terrier/wiki/GDB)
 ### Development Notes
