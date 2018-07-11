@@ -7,7 +7,7 @@
 
 ## Build
 
-The following instructions are for building from the command line. If you'd like to use an IDE, please see the [CLion](https://github.com/cmu-db/terrier/wiki/Develop-and-Debug-with-CLion) pages. 
+The following instructions are for building from the command line. If you'd like to use an IDE, please see the [CLion](https://github.com/cmu-db/terrier/wiki/Develop-and-Debug-with-CLion) page. 
 
 Before building, make sure that you have installed all its software dependencies by following the instructions above (TBD). 
 
