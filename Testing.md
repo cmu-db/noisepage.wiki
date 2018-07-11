@@ -29,33 +29,3 @@ make $TEST_NAME
 ```Shell
 make sample_test
 ```
-To run an [individual test](https://cmake.org/Wiki/CMake/Testing_With_CTest#Running_Individual_Tests) using `ctest`, list the test cases:
-
-```Shell
-ctest -N
-```
-
-Then run it thus:
-
-```Shell
-ctest -I 26,26 -V
-```
-### Write new Unit Test Cases
-
-Refer to the README in the `test` subfolder: https://github.com/cmu-db/peloton/blob/master/test/README.md
-
-### Valgrind Command
-
-***ADVANCED:*** 
-It is also possible to run tests using Valgrind. In order to do so, you **must** recompile Peloton and tests without address sanitization. AddressSanitizer and Valgrind are not compatible!
-
-Here's the `valgrind` command to run an individual test (once it has already been built) :
-
-```Shell
-valgrind "--trace-children=yes" "--leak-check=full" "--track-origins=yes" "--soname-synonyms=somalloc=*jemalloc*" "--error-exitcode=1" "--suppressions=/$LOCATION_OF_PELOTON_SOURCE_DIR/third_party/valgrind/valgrind.supp /$LOCATION_OF_PELOTON_BUILD_DIR/test/$TEST_NAME
-```
-
-`EXAMPLE:`
-```Shell
-valgrind "--trace-children=yes" "--leak-check=full" "--track-origins=yes" "--soname-synonyms=somalloc=*jemalloc*" "--error-exitcode=1" "--suppressions=/home/parallels/git/peloton/third_party/valgrind/valgrind.supp" ./test/sample_test
-```
