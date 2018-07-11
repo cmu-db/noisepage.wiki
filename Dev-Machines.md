@@ -1,3 +1,4 @@
+(TODO: These are probably outdated)
 There are the "MemSQL Dev Machines" that we use for the class. Each machine is a dual-socket Xeon E5-2620 (6 cores / 12 threads -- total of 24 threads) with 128 GB DDR4.
 
 Please contact Lin Ma if you are having technical problems.
