@@ -6,6 +6,7 @@
 
 ### Development
 * [Before You Start](https://github.com/cmu-db/terrier/wiki/Before-You-Start)
+* [Build](https://github.com/cmu-db/terrier/wiki/Build)
 * [Design Docs](https://github.com/cmu-db/terrier/wiki/Design-Docs)
 * [Testing](https://github.com/cmu-db/terrier/wiki/Testing)
 
