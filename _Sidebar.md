@@ -6,6 +6,7 @@
 
 ### Development
 * [Before You Start](https://github.com/cmu-db/terrier/wiki/Before-You-Start)
+* [The Dev Process](https://github.com/cmu-db/terrier/wiki/Before-You-Start)
 * [Build](https://github.com/cmu-db/terrier/wiki/Build)
 * [Coding Guideline](https://github.com/cmu-db/terrier/wiki/Coding-Guideline)
 * [Design Docs](https://github.com/cmu-db/terrier/wiki/Design-Docs)
@@ -17,3 +18,4 @@
 * [GDB](https://github.com/cmu-db/terrier/wiki/GDB)
 
 ### Development Notes
+* [Dev Machines](https://github.com/cmu-db/terrier/wiki/Dev-Machines)
