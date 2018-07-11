@@ -4,6 +4,7 @@
 ### Installation
 
 ### Development
+* [Testing](https://github.com/cmu-db/terrier/wiki/Testing)
 
 ### Development Tools
 * [CLion](https://github.com/cmu-db/terrier/wiki/Develop-and-Debug-with-CLion)
