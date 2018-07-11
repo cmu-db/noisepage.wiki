@@ -11,6 +11,7 @@
 
 ### Development Tools
 * [CLion](https://github.com/cmu-db/terrier/wiki/Develop-and-Debug-with-CLion)
+* [Git](https://github.com/cmu-db/terrier/wiki/Git)
 * [GDB](https://github.com/cmu-db/terrier/wiki/GDB)
 
 ### Development Notes
