@@ -15,15 +15,12 @@ Install [Docker CE](https://www.docker.com/community-edition).
 ### Setup
 
 1. Launch Docker.
-2. Obtain the Docker image.
-  - Option 1 (recommended): pull the pre-built container.
-    - `docker pull TODO`
-  - Option 2: pull the Dockerfile from TODO and build from scratch.
-    - `docker build -t lmwnshn/cmudb-docker .`
+2. From the folder containing the Dockerfile, build the Docker image.
+    - `docker build -t cmu-db/terrier .`
 
 ## Usage
 
-1. Run the Docker image: `docker run -itd --name build lmwnshn/cmudb-docker`
+1. Run the Docker image: `docker run -itd --name build cmu-db/terrier`
 2. Clone into the image: `docker exec build git clone https://github.com/cmu-db/terrier.git /repo`
 3. Run CMake:
   - `docker exec build mkdir -p /repo/build`
