@@ -17,5 +17,6 @@
 * [Git](https://github.com/cmu-db/terrier/wiki/Git)
 * [GDB](https://github.com/cmu-db/terrier/wiki/GDB)
 
-### Development Notes
+### Development Notes and Resources
+* [Docker](https://github.com/cmu-db/terrier/wiki/Docker)
 * [Dev Machines](https://github.com/cmu-db/terrier/wiki/Dev-Machines)
