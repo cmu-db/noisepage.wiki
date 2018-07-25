@@ -99,3 +99,11 @@ To sum it up, dependency injection states that object creation and the logic be 
 
 ## Code reuse
 ![Copy and Pasting Code](https://github.com/cmu-db/peloton-design/blob/master/wiki_resources/copy-paste-is-not-code-reuse.jpg)
+
+If you are on this project, we should not need to explain to you why copy-and-pasting code is a bad idea. That being said, when deadlines start approaching, it is normal for people to start cutting corners.
+
+If you ever find yourself in the situation where you are about to copy and paste a body of code (more than a couple of lines), stop immediately and ask yourself the following questions:
+  * Is it the only time I will need to do it?
+  * Am I the only person who will need to do it?
+  * Is there no higher level abstraction for the block as whole?
+If you answer no to any of the questions, stop and write a function for said block of code, and leave enough documentation and extension points such that nobody will need to revisit this process.
