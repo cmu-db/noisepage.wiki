@@ -107,3 +107,5 @@ If you ever find yourself in the situation where you are about to copy and paste
   * Am I the only person who will need to do it?
   * Is there no higher level abstraction for the block as whole?
 If you answer no to any of the questions, stop and write a function for said block of code, and leave enough documentation and extension points such that nobody will need to revisit this process.
+
+If you do not do so, chances are your code reviewer's eyes will bleed and they will ask you to do so. You are not cutting corners after all and you are causing pain to both yourself and your fellow students (professors).
