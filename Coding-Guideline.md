@@ -18,7 +18,7 @@ Translated into coding guidelines, you should rarely need to create a new first-
 And one of the two:
   * The subdirectory is a self-contained sub-component. This probably means that the folder only has one outward facing API. A good rule of thumb is when outside code files only need to include one header from this folder, where said API is defined.
   * The subdirectory contains a logical grouping of files, and there are enough of them that leaving them ungrouped makes the upper level hard to navigate. (e.g. all the plans, all the common data structures, etc.)
-A good rule of thumb is if you have subdirectory `As`, you should be able to say with a straight face that everything under `As` is an `A`. (e.g. Everything under `containers` is a container)
+A good rule of thumb is if you have subdirectory `As`, you should be able to say with a straight face that everything under `As` is an A. (e.g. Everything under `containers` is a container)
  
 ### test
 ------
