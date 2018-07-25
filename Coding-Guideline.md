@@ -27,3 +27,10 @@ TBD
 ### script
 ------
 TBD
+
+## Dependency Injection
+
+TBD
+
+## Code reuse
+![Copy and Pasting Code](https://github.com/cmu-db/peloton-design/blob/master/wiki_resources/copy-paste-is-not-code-reuse.jpg)
