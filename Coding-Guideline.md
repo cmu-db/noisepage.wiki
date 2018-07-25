@@ -5,7 +5,7 @@ In the project root directory, there are three major places where you will put c
   * `test` -- This is where unit tests, benchmarks, and utility code for them lives. `src` should not have dependency going into `test`.  
   * `script` -- Where scripts that support development and testing lives. (e.g. python formatting script, dependency installation).
 
-Almost never will you need to create new directories outside of these.
+Almost never will you need to create new directories outside of these. Here are guidelines for adding files to each
 
 ### src
 ------
@@ -19,7 +19,9 @@ And one of the two:
   * The subdirectory is a self-contained sub-component. This probably means that the folder only has one outward facing API. A good rule of thumb is when outside code files only need to include one header from this folder, where said API is defined.
   * The subdirectory contains a logical grouping of files, and there are enough of them that leaving them ungrouped makes the upper level hard to navigate. (e.g. all the plans, all the common data structures, etc.)
 A good rule of thumb is if you have subdirectory `As`, you should be able to say with a straight face that everything under `As` is an A. (e.g. Everything under `containers` is a container)
- 
+
+Every class and/or function under these directories should be in namespaces. All code will be under namespace `terrier`, and namespace the same as their first-level directory name (e.g `common`, `storage`). Secondary sub-directories do not have associated namespaces.
+
 ### test
 ------
 TBD
