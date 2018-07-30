@@ -12,6 +12,7 @@
 * [Coding Guideline](https://github.com/cmu-db/terrier/wiki/Coding-Guideline)
 * [Design Docs](https://github.com/cmu-db/terrier/wiki/Design-Docs)
 * [Testing](https://github.com/cmu-db/terrier/wiki/Testing)
+* [CMake Details](https://github.com/cmu-db/terrier/wiki/CMake-Details)
 
 ### Development Tools
 * [CLion](https://github.com/cmu-db/terrier/wiki/Develop-and-Debug-with-CLion)
