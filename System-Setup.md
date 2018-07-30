@@ -30,7 +30,7 @@ If you are not running one of the above supported platforms, the recommended (an
     sudo bash packages.sh
     ```
 
-4. Proceed to [Building Terrier](https://github.com/cmu-db/terrier/wiki/Building-Terrier).
+4. Proceed to [[Building Terrier]].
 
 ## macOS Setup
 
@@ -50,4 +50,4 @@ If you are not running one of the above supported platforms, the recommended (an
     ```
     If you encounter permissions issues, run `brew doctor` and follow the instructions:
 
-4. Proceed to [Building Terrier](https://github.com/cmu-db/terrier/wiki/Building-Terrier).
+4. Proceed to [[Building Terrier]].
