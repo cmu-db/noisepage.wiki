@@ -2,7 +2,7 @@
 * Ubuntu 18.04 (LTS)
 * macOS 10.13+
 
-If you are not running one of the above supported platforms, the recommended (and supported) setup is to use (the supplied) Docker container image. See the Docker wiki page.
+If you are not running one of the above supported platforms, the recommended (and supported) setup is to use (the supplied) Docker container image. See [[Docker]].
 
 ## Toolchain
 * C++17-enabled compiler (GCC 7.0+ or Apple Clang 9.1+)
