@@ -18,12 +18,16 @@ You can change the warning level by passing `-DBUILD_WARNING_LEVEL=<setting>` to
 ## Build Targets
 Developers should familiarize themselves with the following `make` targets:
 * `terrier`: builds the terrier binary and its dependencies.
-* `unittest`: builds our Google Test suite, executes them, and summarizes the results. See our [Testing page](https://github.com/cmu-db/terrier/wiki/Testing) for more details.
-* `runbenchmark`: builds our Google Benchmark suite, executes them, and summarizes the results. See our [Testing page](https://github.com/cmu-db/terrier/wiki/Testing) for more details.
+* `unittest`: builds our Google Test suite, executes them, and summarizes the results.
+* `runbenchmark`: builds our Google Benchmark suite, executes them, and summarizes the results.
+
+See our [Testing page](https://github.com/cmu-db/terrier/wiki/Testing) for more details.
 * `check-clang-tidy`: Runs `clang-tidy` with our rules on the `src` folder and summarizes the results.
 * `check-format`: Runs `clang-format` with our rules on the `src` folder and summarizes the results.
 * `clang-tidy`: Runs `clang-tidy` with our rules on the `src` folder and attempts to fix any issues.
 * `format`: Runs `clang-format` with our rules on the `src` folder and fixes any issues.
+
+See our [Formatting page](https://github.com/cmu-db/terrier/wiki/Formatting) for more details.
 
 ## Continuous Integration
 
