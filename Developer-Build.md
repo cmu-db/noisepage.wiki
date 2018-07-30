@@ -29,6 +29,14 @@ See our [Testing](https://github.com/cmu-db/terrier/wiki/Testing) page for more 
 
 See our [Formatting](https://github.com/cmu-db/terrier/wiki/Formatting) page for more details.
 
+## Sanitizers
+We have the following CMake flags to enable [Google's Sanitizers](https://github.com/google/sanitizers):
+* `TERRIER_USE_ASAN`: Enables [AddressSanitizer](https://clang.llvm.org/docs/AddressSanitizer.html).
+* `TERRIER_USE_TSAN `: Enables [ThreadSanitizer](https://clang.llvm.org/docs/ThreadSanitizer.html).
+* `TERRIER_USE_UBSAN `: Enables [UndefinedBehaviorSanitizer](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html).
+
+You can enable Sanitizers by passing `-D<sanitizer flag>=ON` to CMake.
+
 ## Continuous Integration
 
 Pull requests are run through travis-ci and Jenkins for continuous integration.  You can avoid
@@ -37,4 +45,4 @@ build failures by running the following checks before submitting your pull reque
     make format
     make unittest
 
-We run our CI builds at the `checkin` [warning level](https://github.com/cmu-db/terrier/wiki/Developer-Build/_edit#warning-levels), so please do the same to avoid failures due to compiler warnings.
+We run our CI builds at the `checkin` [warning level](https://github.com/cmu-db/terrier/wiki/Developer-Build/_edit#warning-levels) with AddressSanitizer enabled, so please do the same to catch failures.
