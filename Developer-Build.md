@@ -37,6 +37,9 @@ We have the following CMake flags to enable [Google's Sanitizers](https://github
 
 You can enable Sanitizers by passing `-D<sanitizer flag>=ON` to CMake.
 
+## Memcheck
+We have a `TERRIER_TEST_MEMCHECK` CMake flag to enable [Valgrind's Memcheck](http://valgrind.org/docs/manual/mc-manual.html) on the Google Test suite. You can enable it by passing `-DTERRIER_TEST_MEMCHECK=ON` to CMake.
+
 ## Continuous Integration
 
 Pull requests are run through travis-ci and Jenkins for continuous integration.  You can avoid
