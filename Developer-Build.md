@@ -30,7 +30,7 @@ Developers should familiarize themselves with the following `make` targets:
 Pull requests are run through travis-ci and Jenkins for continuous integration.  You can avoid
 build failures by running the following checks before submitting your pull request:
 
-    make unittest
     make format
+    make unittest
 
 We run our CI builds with at the `checkin` [warning level](https://github.com/cmu-db/terrier/wiki/Developer-Build/_edit#warning-levels) to avoid failures due to compiler warnings.
