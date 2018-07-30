@@ -19,5 +19,5 @@
 * [[GDB]]
 
 ### Dev Resources
-* [Docker](https://github.com/cmu-db/terrier/wiki/Docker)
+* [[Docker]]
 * [Dev Machines](https://github.com/cmu-db/terrier/wiki/Dev-Machines)
