@@ -15,14 +15,6 @@
 
 # Customization
 * Go to `File > Settings...` (`CLion > Preferences...` on macOS) and then `Editor > Code Style > C/C++`. Go to `Set from... > Predefined Style > Google`. You should rely on scripts for formatting, but this will make CLion closely adhere to our preferred style while you work.
-* CLion's indexing and code analysis on Peloton can use a significant amount of memory due to the TBB and Boost libraries. There are numerous guides on the Internet for optimizing CLion's JVM parameters for large projects, but at a minimum we recommend the following:
-	* Go to `Help > Edit Custom VM Options...`
-	* For systems with 8GB of RAM, set initial heap and maximum heap size respectively:
-		* `-Xms1024m`
-		* `-Xmx4096m`
-	* For systems with >=16GB of RAM, set initial heap and maximum heap size respectively:
-		* `-Xms2048m`
-		* `-Xmx8192m`
 
 # Debug
 * Use the [CLion's built-in debugger](https://blog.jetbrains.com/clion/2015/05/debug-clion/) to set breakpoints and step through the code.
