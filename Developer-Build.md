@@ -33,4 +33,4 @@ build failures by running the following checks before submitting your pull reque
     make format
     make unittest
 
-We run our CI builds with at the `checkin` [warning level](https://github.com/cmu-db/terrier/wiki/Developer-Build/_edit#warning-levels) to avoid failures due to compiler warnings.
+We run our CI builds at the `checkin` [warning level](https://github.com/cmu-db/terrier/wiki/Developer-Build/_edit#warning-levels), so please do the same to avoid failures due to compiler warnings.
