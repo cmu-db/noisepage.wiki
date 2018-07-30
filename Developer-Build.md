@@ -11,7 +11,7 @@ You can change the build type by passing `-DCMAKE_BUILD_TYPE=<setting>` to CMake
 Our CMake system has a `BUILD_WARNING_LEVEL` flag to adjust predefined warning levels. The available settings are:
 * `checkin`: The default warning level for builds. Warnings are reported as errors. Approximate to `-Wall -Werror`
 * `production`: Warnings are not reported as errors. Approximate to `-Wall`
-* `warning`: Pedantic warning level. Approximate to `-Weverything -Werror` on Clang and `-Wall -Wpedantic -Wextra -Werror` on GCC.
+* `everything`: Pedantic warning level. Approximate to `-Weverything -Werror` on Clang and `-Wall -Wpedantic -Wextra -Werror` on GCC.
 
 You can change the warning level by passing `-DBUILD_WARNING_LEVEL=<setting>` to CMake.
 
