@@ -2,7 +2,7 @@ The following instructions are for building Terrier from the command line. If yo
 
 If you are a developer, please see our [Developer Build](https://github.com/cmu-db/terrier/wiki/Developer-Build) page.
 
-For a basic release build, execute the following in the root of the Terrier project:
+For a basic release build execute the following in the root of the Terrier project:
 
     mkdir release
     cd release
