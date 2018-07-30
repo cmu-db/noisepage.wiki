@@ -1,288 +1,36 @@
-## Testing
-### Unit Tests
-Detailed unit test logs will be placed in the build directory under `build/test-logs`.
-### Microbenchmarks
-### Sanitizers
-To use AddressSanitizer (ASAN) to find bad memory accesses or leaks with LLVM,
-pass `-DTERRIER_USE_ASAN=ON` when building. The `TERRIER_USE_ASAN` CMake flag is mutually-exclusive with the valgrind option `TERRIER_TEST_MEMCHECK`.
-## Documentation
-Doxygen instructions.
-## Logging
-Logging instructions.
-### Benchmarks
-
-Follow the directions for simple build except run cmake
-with the `--TERRIER_BUILD_BENCHMARKS` parameter set correctly:
-
-    cmake -DTERRIER_BUILD_BENCHMARKS=ON ..
-
-and instead of make unittest run either `make; ctest` to run both unit tests
-and benchmarks or `make runbenchmark` to run only the benchmark tests.
-
-Benchmark logs will be placed in the build directory under `build/benchmark-logs`.
-
-### Testing with LLVM AddressSanitizer
-
-To use AddressSanitizer (ASAN) to find bad memory accesses or leaks with LLVM,
-pass `-DTERRIER_USE_ASAN=ON` when building. You must use clang to compile with
-ASAN, and `TERRIER_USE_ASAN` is mutually-exclusive with the valgrind option
-`TERRIER_TEST_MEMCHECK`.
-
-### Building/Running fuzzers
-
-Fuzzers can help finding unhandled exceptions and problems with untrusted input
-that may lead to crashes, security issues and undefined behavior. They do this
-by generating random input data and observing the behavior of the executed
-code. To build the fuzzer code, LLVM is required (GCC-based compilers won't
-work). You can build them using the following code:
-
-    cmake -DTERRIER_FUZZING=ON -DTERRIER_USE_ASAN=ON ..
-
-`TERRIER_FUZZING` will enable building of fuzzer executables as well as enable the
-addition of coverage helpers via `TERRIER_USE_COVERAGE`, so that the fuzzer can observe
-the program execution.
-
-It is also wise to enable some sanitizers like `TERRIER_USE_ASAN` (see above), which
-activates the address sanitizer. This way, we ensure that bad memory operations
-provoked by the fuzzer will be found early. You may also enable other sanitizers as
-well. Just keep in mind that some of them do not work together and some may result
-in very long execution times, which will slow down the fuzzing procedure.
-
-Now you can start one of the fuzzer, e.g.:
-
-    ./debug/debug/ipc-fuzzing-test
-
-This will try to find a malformed input that crashes the payload and will show the
-stack trace as well as the input data. After a problem was found this way, it should
-be reported and fixed. Usually, the fuzzing process cannot be continued until the
-fix is applied, since the fuzzer usually converts to the problem again.
-
-If you build fuzzers with ASAN, you need to set the `ASAN_SYMBOLIZER_PATH`
-environment variable to the absolute path of `llvm-symbolizer`, which is a tool
-that ships with LLVM.
-
-```shell
-export ASAN_SYMBOLIZER_PATH=$(type -p llvm-symbolizer)
-```
-
-Note that some fuzzer builds currently reject paths with a version qualifier
-(like `llvm-sanitizer-5.0`). To overcome this, set an appropriate symlink
-(here, when using LLVM 5.0):
-
-```shell
-ln -sf /usr/bin/llvm-sanitizer-5.0 /usr/bin/llvm-sanitizer
-```
-
-There are some problems that may occur during the compilation process:
-
-- libfuzzer was not distributed with your LLVM: `ld: file not found: .../libLLVMFuzzer.a`
-- your LLVM is too old: `clang: error: unsupported argument 'fuzzer' to option 'fsanitize='`
-
-### Third-party dependencies and configuration
-
-Terrier depends on a number of third-party libraries. We support these in a few
-ways:
-
-* Building dependencies from source by downloading archives from the internet
-* Building dependencies from source using from local archives (to allow offline
-  builds)
-* Building with locally-installed libraries
-
-See [thirdparty/README.md][5] for details about these options and how to
-configure your build toolchain.
-
-### Building Python integration library (optional)
-
-The optional `terrier_python` shared library can be built by passing
-`-DTERRIER_PYTHON=on` to CMake. This must be installed or in your library load
-path to be able to build pyterrier, the Terrier Python bindings.
-
-The Python library must be built against the same Python version for which you
-are building pyterrier, e.g. Python 2.7 or Python 3.6. NumPy must also be
-installed.
-
-### Building GPU extension library (optional)
-
-The optional `terrier_gpu` shared library can be built by passing
-`-DTERRIER_GPU=on`. This requires a CUDA installation to build, and to use many
-of the functions you must have a functioning GPU. Currently only CUDA
-functionality is supported, though if there is demand we can also add OpenCL
-interfaces in this library as needed.
-
-The CUDA toolchain used to build the library can be customized by using the
-`$CUDA_HOME` environment variable.
-
-This library is still in Alpha stages, and subject to API changes without
-deprecation warnings.
-
-### Building Apache ORC integration (optional)
-
-The optional terrier reader for the Apache ORC format (found in the
-`terrier::adapters::orc` namespace) can be built by passing `-DTERRIER_ORC=on`.
-This is currently not supported on windows. Note that this functionality is
-still in Alpha stages, and subject to API changes without deprecation warnings.
-
-### API documentation
-
-To generate the (html) API documentation, run the following command in the apidoc
-directory:
-
-    doxygen Doxyfile
-
-This requires [Doxygen](http://www.doxygen.org) to be installed.
-
-## Development
-
-This project follows [Google's C++ Style Guide][3] with minor exceptions. We do
-not encourage anonymous namespaces and we relax the line length restriction to
-90 characters.
-
-### Memory Pools
-
-We provide a default memory pool with `terrier::default_memory_pool()`. As a
-matter of convenience, some of the array builder classes have constructors
-which use the default pool without explicitly passing it. You can disable these
-constructors in your application (so that you are accounting properly for all
-memory allocations) by defining `TERRIER_NO_DEFAULT_MEMORY_POOL`.
-
-### Error Handling and Exceptions
-
-For error handling, we use `terrier::Status` values instead of throwing C++
-exceptions. Since the Terrier C++ libraries are intended to be useful as a
-component in larger C++ projects, using `Status` objects can help with good
-code hygiene by making explicit when a function is expected to be able to fail.
-
-For expressing invariants and "cannot fail" errors, we use DCHECK macros
-defined in `terrier/util/logging.h`. These checks are disabled in release builds
-and are intended to catch internal development errors, particularly when
-refactoring. These macros are not to be included in any public header files.
-
-Since we do not use exceptions, we avoid doing expensive work in object
-constructors. Objects that are expensive to construct may often have private
-constructors, with public static factory methods that return `Status`.
-
-There are a number of object constructors, like `terrier::Schema` and
-`terrier::RecordBatch` where larger STL container objects like `std::vector` may
-be created. While it is possible for `std::bad_alloc` to be thrown in these
-constructors, the circumstances where they would are somewhat esoteric, and it
-is likely that an application would have encountered other more serious
-problems prior to having `std::bad_alloc` thrown in a constructor.
-
-### Extra debugging help
-
-If you use the CMake option `-DTERRIER_EXTRA_ERROR_CONTEXT=ON` it will compile
-the libraries with extra debugging information on error checks inside the
-`RETURN_NOT_OK` macro. In unit tests with `ASSERT_OK`, this will yield error
-outputs like:
-
-
-```
-../src/terrier/ipc/ipc-read-write-test.cc:609: Failure
-Failed
-NotImplemented: ../src/terrier/ipc/ipc-read-write-test.cc:574 code: writer->WriteRecordBatch(batch)
-../src/terrier/ipc/writer.cc:778 code: CheckStarted()
-../src/terrier/ipc/writer.cc:755 code: schema_writer.Write(&dictionaries_)
-../src/terrier/ipc/writer.cc:730 code: WriteSchema()
-../src/terrier/ipc/writer.cc:697 code: WriteSchemaMessage(schema_, dictionary_memo_, &schema_fb)
-../src/terrier/ipc/metadata-internal.cc:651 code: SchemaToFlatbuffer(fbb, schema, dictionary_memo, &fb_schema)
-../src/terrier/ipc/metadata-internal.cc:598 code: FieldToFlatbuffer(fbb, *schema.field(i), dictionary_memo, &offset)
-../src/terrier/ipc/metadata-internal.cc:508 code: TypeToFlatbuffer(fbb, *field.type(), &children, &layout, &type_enum, dictionary_memo, &type_offset)
-Unable to convert type: decimal(19, 4)
-```
-
-### Deprecations and API Changes
-
-We use the compiler definition `TERRIER_NO_DEPRECATED_API` to disable APIs that
-have been deprecated. It is a good practice to compile third party applications
-with this flag to proactively catch and account for API changes.
-
-### Keeping includes clean with include-what-you-use
-
-We have provided a `build-support/iwyu/iwyu.sh` convenience script for invoking
-Google's [include-what-you-use][4] tool, also known as IWYU. This includes
-various suppressions for more informative output. After building IWYU
-(following instructions in the README), you can run it on all files by running:
-
-```shell
-CC="clang-4.0" CXX="clang++-4.0" cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=ON ..
-../build-support/iwyu/iwyu.sh all
-```
-
-This presumes that `include-what-you-use` and `iwyu_tool.py` are in your
-`$PATH`. If you compiled IWYU using a different version of clang, then
-substitute the version number above accordingly. The results of this script are
-logged to a temporary file, whose location can be found by examining the shell
-output:
-
-```
-...
-Logging IWYU to /tmp/terrier-cpp-iwyu.gT7XXV
-...
-```
-
-### Linting
-
-We require that you follow a certain coding style in the C++ code base.
-You can check your code abides by that coding style by running:
-
-    make lint
-
-You can also fix any formatting errors automatically:
-
-    make format
-
-These commands require `clang-format-6.0` (and not any other version).
-You may find the required packages at http://releases.llvm.org/download.html
-or use the Debian/Ubuntu APT repositories on https://apt.llvm.org/. On macOS
-with [Homebrew][1] you can get it via `brew install llvm@6`.
-
-## Checking for ABI and API stability
-
-To build ABI compliance reports, you need to install the two tools
-`abi-dumper` and `abi-compliance-checker`.
-
-Build Terrier C++ in Debug mode, alternatively you could use `-Og` which also
-builds with the necessary symbols but includes a bit of code optimization.
-Once the build has finished, you can generate ABI reports using:
-
-```
-abi-dumper -lver 9 debug/libterrier.so -o ABI-9.dump
-```
-
-The above version number is freely selectable. As we want to compare versions,
-you should now `git checkout` the version you want to compare it to and re-run
-the above command using a different version number. Once both reports are
-generated, you can build a comparision report using
-
-```
-abi-compliance-checker -l libterrier -d1 ABI-PY-9.dump -d2 ABI-PY-10.dump
-```
-
-The report is then generated in `compat_reports/libterrier` as a HTML.
+## Build Types
+Our `CMAKE_BUILD_TYPE` flag is configured as:
+* `debug`: The default warning level for builds. Debug symbols are retained, and no optimizations are applied. Approximate to `-ggdb -O0`
+* `release`: Debug symbols are stripped, and all optimizations are applied. Approximate to `-DNDEBUG -O3`
+* `fastdebug`: Debug symbols are retained, and safe optimizations are applied. Approximate to `-ggdb -O1`
+* `relwithdebinfo`: Debug symbols are retained, and most optimizations are applied. Approximate to `-ggdb -O2`
+
+You can change the build type by passing `-DCMAKE_BUILD_TYPE=<setting>` to CMake.
+
+## Warning Levels
+Our CMake system has a `BUILD_WARNING_LEVEL` flag to adjust predefined warning levels. The available settings are:
+* `checkin`: The default warning level for builds. Warnings are reported as errors. Approximate to `-Wall -Werror`
+* `production`: Warnings are not reported as errors. Approximate to `-Wall`
+* `warning`: Pedantic warning level. Approximate to `-Weverything -Werror` on Clang and `-Wall -Wpedantic -Wextra -Werror` on GCC.
+
+You can change the warning level by passing `-DBUILD_WARNING_LEVEL=<setting>` to CMake.
+
+## Build Targets
+Developers should familiarize themselves with the following `make` targets:
+* `terrier`: builds the terrier binary and its dependencies.
+* `unittest`: builds our Google Test suite, executes them, and summarizes the results. See our [Testing page](https://github.com/cmu-db/terrier/wiki/Testing) for more details.
+* `runbenchmark`: builds our Google Benchmark suite, executes them, and summarizes the results. See our [Testing page](https://github.com/cmu-db/terrier/wiki/Testing) for more details.
+* `check-clang-tidy`: Runs `clang-tidy` with our rules on the `src` folder and summarizes the results.
+* `check-format`: Runs `clang-format` with our rules on the `src` folder and summarizes the results.
+* `clang-tidy`: Runs `clang-tidy` with our rules on the `src` folder and attempts to fix any issues.
+* `format`: Runs `clang-format` with our rules on the `src` folder and fixes any issues.
 
 ## Continuous Integration
 
-Pull requests are run through travis-ci for continuous integration.  You can avoid
+Pull requests are run through travis-ci and Jenkins for continuous integration.  You can avoid
 build failures by running the following checks before submitting your pull request:
 
     make unittest
-    make lint
-    # The next command may change your code.  It is recommended you commit
-    # before running it.
-    make format # requires clang-format is installed
+    make format
 
-We run our CI builds with more compiler warnings enabled for the Clang
-compiler. Please run CMake with
-
-`-DBUILD_WARNING_LEVEL=CHECKIN`
-
-to avoid failures due to compiler warnings.
-
-Note that the clang-tidy target may take a while to run.  You might consider
-running clang-tidy separately on the files you have added/changed before
-invoking the make target to reduce iteration time.  Also, it might generate warnings
-that aren't valid.  To avoid these you can add a line comment `// NOLINT`. If
-NOLINT doesn't suppress the warnings, you add the file in question to
-the .clang-tidy-ignore file.  This will allow `make check-clang-tidy` to pass in
-travis-CI (but still surface the potential warnings in `make clang-tidy`). Ideally,
-both of these options would be used rarely. Current known uses-cases when they are required:
+We run our CI builds with at the `checkin` [warning level](https://github.com/cmu-db/terrier/wiki/Developer-Build/_edit#warning-levels) to avoid failures due to compiler warnings.
