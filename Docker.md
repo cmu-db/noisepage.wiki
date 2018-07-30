@@ -26,7 +26,7 @@ Install [Docker CE](https://www.docker.com/community-edition).
   - `docker exec build mkdir -p /repo/build`
   - `docker exec -w /repo/build build cmake ..`
   - `docker exec -w /repo/build build make`
-  - `docker exec -w /repo/build build make test`
+  - `docker exec -w /repo/build build make unittest`
 
 You can interact with the Docker image with
 - single commands: `docker exec [-w WORKING_DIRECTORY] build BASH_COMMAND`
