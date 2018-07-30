@@ -3,6 +3,7 @@
 
 ### Installation
 * [System Setup](https://github.com/cmu-db/terrier/wiki/System-Setup)
+* [Building Terrier](https://github.com/cmu-db/terrier/wiki/Building-Terrier)
 
 ### Development
 * [Before You Start](https://github.com/cmu-db/terrier/wiki/Before-You-Start)
