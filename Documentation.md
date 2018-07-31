@@ -6,7 +6,7 @@ Documentation is good.
 * This will help you think formally about what you are doing and come up with a better design.
 * This will help your code stand the test of time and not get removed by an angry person not understanding what you did who is refactoring the code base two years later.
 
-We expect the code base to be well documented with three types of documentation: 
+We expect the code base to be well documented with three types of documentation, detailed below.
 
 ## Doxygen Docs
 TBD
