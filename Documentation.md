@@ -2,14 +2,14 @@
 ![Design](https://github.com/cmu-db/peloton-design/blob/master/wiki_resources/guys-code-this-software-design-done.jpg)
 
 ### Design Docs Are Good
-======
+------
 * Please write design docs for a new feature.
 * This will help others understand what you are doing.
 * This will help you think formally about what you are doing and come up with a better design.
 * This will help your code stand the test of time and not get removed by an angry person not understanding what you did who is refactoring the code base two years later.
 
 ### How to write one
-======
+------
 * Go to [our design doc repo](https://github.com/cmu-db/peloton-design)
 * Fork the repo and follow the instruction to write your design doc
 * Submit a PR and assign reviewers. We want it to be a discussion!
