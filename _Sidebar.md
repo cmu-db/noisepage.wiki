@@ -9,7 +9,7 @@
 * [Before You Start](https://github.com/cmu-db/terrier/wiki/Before-You-Start)
 * [[Development Builds]]
 * [Coding Guideline](https://github.com/cmu-db/terrier/wiki/Coding-Guideline)
-* [[Documentation, design docs]]
+* [[Documentation]]
 * [[Testing]]
 * [[GitHub Etiquette]]
 
