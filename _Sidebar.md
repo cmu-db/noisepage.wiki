@@ -11,7 +11,7 @@
 * [Coding Guideline](https://github.com/cmu-db/terrier/wiki/Coding-Guideline)
 * [[Documentation]]
 * [[Testing]]
-* [[GitHub Etiquette]]
+* [[Submitting a PR]]
 
 ### Tools
 * [CLion](https://github.com/cmu-db/terrier/wiki/Develop-and-Debug-with-CLion)
