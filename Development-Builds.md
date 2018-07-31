@@ -46,6 +46,8 @@ Pull requests are run through travis-ci and Jenkins for continuous integration. 
 build failures by running the following checks before submitting your pull request:
 
     make format
+    make lint
+    make check-clang-tidy
     make unittest
 
 We run our CI builds at the `checkin` [warning level](https://github.com/cmu-db/terrier/wiki/Developer-Build/_edit#warning-levels) with AddressSanitizer enabled.
