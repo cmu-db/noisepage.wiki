@@ -50,4 +50,4 @@ build failures by running the following checks before submitting your pull reque
     make check-clang-tidy
     make unittest
 
-We run our CI builds at the `checkin` warning level with AddressSanitizer enabled.
+Use debug build type, `checkin` warning level, and AddressSanitizer enabled.
