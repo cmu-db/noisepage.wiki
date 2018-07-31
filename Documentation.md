@@ -8,8 +8,10 @@ Documentation is good.
 We expect the code base to be well documented with three types of documentation: 
 
 ## Doxygen Docs
+TBD
 
 ## Inline Documentation
+TBD
 
 ## Design Docs
 ![Design](https://github.com/cmu-db/peloton-design/blob/master/wiki_resources/guys-code-this-software-design-done.jpg)
