@@ -2,7 +2,10 @@
 * Ubuntu 18.04 (LTS)
 * macOS 10.13+
 
-If you are not running one of the above supported platforms, the recommended (and supported) setup is to use (the supplied) Docker container image. See [[Docker]].
+If you are not running natively on one of the above supported platforms:
+
+1. If you wish to do development on Terrier, the recommended approach is to use a VM running one of the supported OSes.
+1. If you merely wish to run Terrier, Docker may be used instead of a VM.
 
 ## Toolchain
 * C++17-enabled compiler (GCC 7.0+ or Apple Clang 9.1+)
