@@ -50,4 +50,4 @@ build failures by running the following checks before submitting your pull reque
     make check-clang-tidy
     make unittest
 
-We run our CI builds at the `checkin` [warning level](https://github.com/cmu-db/terrier/wiki/Developer-Build/_edit#warning-levels) with AddressSanitizer enabled.
+We run our CI builds at the `checkin` warning level with AddressSanitizer enabled.
