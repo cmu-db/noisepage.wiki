@@ -5,7 +5,7 @@ In the project root directory, there are three major places where you will put c
   * `test` -- This is where unit tests, benchmarks, and utility code for them lives. `src` should not have dependency going into `test`.  
   * `script` -- Where scripts that support development and testing lives. (e.g. python formatting script, dependency installation).
 
-Almost never will you need to create new directories outside of these. Here are guidelines for adding files to each
+Almost never will you need to create new directories outside of these. Here are guidelines for adding files to each.
 
 ### src
 ------
