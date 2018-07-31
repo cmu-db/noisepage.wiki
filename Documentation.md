@@ -1,3 +1,4 @@
+![Documentation](https://github.com/cmu-db/peloton-design/blob/master/wiki_resources/documentation-standards-592688.jpg)
 
 Documentation is good.
 
