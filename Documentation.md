@@ -1,4 +1,4 @@
-![Documentation](https://github.com/cmu-db/peloton-design/blob/master/wiki_resources/documentation-standards-592688.jpg)
+(More TBD)
 
 Documentation is good.
 
@@ -15,7 +15,7 @@ TBD
 TBD
 
 ## Design Docs
-![Design](https://github.com/cmu-db/peloton-design/blob/master/wiki_resources/guys-code-this-software-design-done.jpg)
+(More TBD)
 
 * Go to [our design doc repo](https://github.com/cmu-db/peloton-design)
 * Fork the repo and follow the instruction to write your design doc
