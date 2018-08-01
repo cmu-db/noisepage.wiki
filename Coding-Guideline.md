@@ -32,7 +32,7 @@ TBD
 
 ## Dependency Injection
 
-![Singletons](https://github.com/cmu-db/peloton-design/blob/master/wiki_resources/singletons.jpeg)
+(More TBD)
 
 Ask us how we know, but Singletons, and hard-coded dependencies in general, do wonders to make a codebase hard to understand, hard to test, and hard to maintain.
 
@@ -100,7 +100,7 @@ int main() {
 To sum it up, dependency injection states that object creation and the logic be separated. This allows us to change the object without changing the logic. Of course, in practice, there is no need to be as strict about this; it might make sense, for example, for objects to create and own objects when the owned object is essential to functionality (e.g. rarely do we want to change a std::vector implementation, so creating a vector member in the object is fine). However, if the object in question logically is a different component, and it might make sense for the logic to be tested apart from the object, write the code in this way.
 
 ## Code reuse
-![Copy and Pasting Code](https://github.com/cmu-db/peloton-design/blob/master/wiki_resources/copy-paste-is-not-code-reuse.jpg)
+(More TBD)
 
 If you are on this project, we should not need to explain to you why copy-and-pasting code is a bad idea. That being said, when deadlines start approaching, it is normal for people to start cutting corners.
 
