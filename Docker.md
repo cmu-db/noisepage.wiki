@@ -37,6 +37,9 @@ You can interact with the Docker image with
 - single commands: `docker exec [-w WORKING_DIRECTORY] build BASH_COMMAND`
 - interactive: `docker exec -it build bash`
 
+
+**Note: The below step DELETES all the work you have on Docker.**
+
 To stop the Docker image, run both:
 1. `docker container stop build`
 2. `docker rm build`
