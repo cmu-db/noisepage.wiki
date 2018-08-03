@@ -5,7 +5,9 @@
 * Jenkins
 
 ## Labels
-TBD
+When filing issues or opening PRs, you should always tag them with the appropriate tags, to make it easier for everyone to keep track of what's going on.
+
+(TODO: describe labels)
 
 ## Code Review
 TBD
