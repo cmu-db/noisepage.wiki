@@ -5,7 +5,7 @@
 * In CLion, select **Check out from Version Control > Git**, clone the repository. Alternatively, clone the repository, choose **Open** and select the top level project directory.
 * Go to `File > Settings...` (`CLion > Preferences...` on macOS)
 	* Go to `Build, Execution, Deployment > CMake`. Create as many build profiles as you need. We recommend at least the following 3 for developers:
-		* For development: `Build type: Debug`, `CMake options: -DUSE_SANITIZER=Address`
+		* For development: `Build type: Debug`, `CMake options: -DTERRIER_USE_ASAN=ON`
 		* For profiling: `Build type: RelWithDebInfo`
 		* For benchmarking: `Build type: Release`
 	* If you're on macOS and don't want to set them globally, add the following environment variables for each Profile:
