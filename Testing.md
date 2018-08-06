@@ -1,11 +1,11 @@
 ### Build and Run ALL Unit Test Cases
 
-Peloton uses [AddressSanitizer](https://github.com/google/sanitizers/wiki/AddressSanitizer) to detect memory errors including leaks. It's faster and more lightweight to execute than Valgrind, and is enabled on our automated testing infrastructure (i.e., [TravisCI](https://travis-ci.org/cmu-db/peloton/) and [Jenkins](http://jenkins.db.cs.cmu.edu:8080/blue/organizations/jenkins/peloton/activity)). If you are planning to contribute to Peloton, it is highly recommended to enable AddressSanitizer locally.
+Terrier uses [AddressSanitizer](https://github.com/google/sanitizers/wiki/AddressSanitizer) to detect memory errors including leaks. It's faster and more lightweight to execute than Valgrind, and is enabled on our Continuous Integration environment. If you are planning to contribute to Terrier, it is highly recommended to enable AddressSanitizer locally.
 
 To build and run **all** tests:
 
 ```Shell
-cmake -DCMAKE_BUILD_TYPE=Debug -DUSE_SANITIZER=Address ..
+cmake -DCMAKE_BUILD_TYPE=Debug -DTERRIER_USE_ASAN=ON ..
 make -j4 check
 ```
 
