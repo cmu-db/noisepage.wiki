@@ -26,7 +26,11 @@ Every class and/or function under these directories should be in namespaces. All
 ------
 The directory structure of the `test` folder should generally reflect the directory structure of the `src` folder, ignoring the `include`. Each test should be under the same path as the file they test, and named "XXX_test" (for example, `src/include/common/container/bitmap.h` will be tested under `test/common/container/bitmap_test.cpp`)
 
-Generally, there can be no code sharing between tests since they are different build targets. There
+Generally, there can be no code sharing between tests since they are different build targets. There are cases, however, where it makes sense for tests to share some common utility function. In that case, you can write a utility file under `test/util`.
+
+The `test/util` folder should have no sub-directories. In most cases, one test util file for every directory under `src` should suffice. (e.g. `test/util/storage_test_util.h`)
+
+(TODO: Benchmarks, Nightly Tests)
 
 ### script
 ------
