@@ -24,7 +24,9 @@ Every class and/or function under these directories should be in namespaces. All
 
 ### test
 ------
-TBD
+The directory structure of the `test` folder should generally reflect the directory structure of the `src` folder, ignoring the `include`. Each test should be under the same path as the file they test, and named "XXX_test" (for example, `src/include/common/container/bitmap.h` will be tested under `test/common/container/bitmap_test.cpp`)
+
+Generally, there can be no code sharing between tests since they are different build targets. There
 
 ### script
 ------
