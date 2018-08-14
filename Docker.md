@@ -47,4 +47,4 @@ To stop the Docker image, run both:
 
 ## Quirks
 
-We suspect that Docker on Windows and Docker on Mac do not behave nicely with LSAN. We recommend running Docker on Linux.
+Docker on Windows and Docker on Mac do not behave nicely with LSAN. LSAN needs to be allowed to spawn a ptrace thread. You'll need to `docker run --cap-add SYS_PTRACE ...` to get it working.
