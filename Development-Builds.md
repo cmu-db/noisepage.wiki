@@ -24,7 +24,6 @@ Developers should familiarize themselves with the following `make` targets:
 See our [[Testing]] page for more details.
 * `check-clang-tidy`: Runs `clang-tidy` with our rules on the `src` folder and summarizes the results.
 * `check-format`: Runs `clang-format` with our rules on the `src` folder and summarizes the results.
-* `clang-tidy`: Runs `clang-tidy` with our rules on the `src` folder and attempts to fix any issues.
 * `format`: Runs `clang-format` with our rules on the `src` folder and fixes any issues.
 
 See our [[Formatting]] page for more details.
