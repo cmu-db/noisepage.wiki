@@ -43,3 +43,8 @@ You can interact with the Docker image with
 To stop the Docker image, run both:
 1. `docker container stop build`
 2. `docker rm build`
+
+
+**Quirks**
+
+We suspect that Docker on Windows and Docker on Mac do not behave nicely with LSAN. We recommend running Docker on Linux.
