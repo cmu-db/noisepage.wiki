@@ -30,15 +30,18 @@ The checks run for each CI system are:
   - Your PR should not drop coverage by more than 5%.
 
 To ensure that you pass the CI checks, run these commands before you commit. Note that you may need to `git add` any files that were modified.
-- make clang-tidy
+- make check-clang-tidy
   - This runs [clang-tidy](http://clang.llvm.org/extra/clang-tidy/) on your code. It checks your code for common errors and/or bugs.
-  - You should pass `make check-clang-tidy` after running this.
+  - Fix all of the issues that are reported manually.
 - make format
   - This runs [clang-format](https://clang.llvm.org/docs/ClangFormat.html) on your code. It will rearrange lines, comments, make sure you're within the line length limit, etc.
+  - This automatically formats your code.
   - You should pass `make check-format` after running this.
 - make lint
   - This runs [cpplint](https://github.com/cpplint/cpplint), which checks that your code is written in (approximately) Google C++ style.
-  - You will need to fix any complaints it has manually.
+  - Fix all of the issues that are reported manually.
+
+Note that these checks are not comprehensive, e.g. the above tools struggle to enforce good whitespace habits. We rely on you and on code review to keep the codebase clean.
 
 ## Labels
 When filing issues or opening PRs, you should always tag them with the appropriate tags, to make it easier for everyone to keep track of what's going on.
