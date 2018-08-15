@@ -1,5 +1,5 @@
 # Requirement
-* CLion: Use CMU @edu email to get free, renewable 1-year license for [CLion Professional Edition](https://www.jetbrains.com/student/)
+* CLion: Use CMU .edu email to get free, renewable 1-year license for [CLion Professional Edition](https://www.jetbrains.com/student/)
 
 # Setup
 * In CLion, select **Check out from Version Control > Git**, clone the repository. Alternatively, clone the repository, choose **Open** and select the top level project directory.
