@@ -27,5 +27,5 @@ make $TEST_NAME
 
 `EXAMPLE:`
 ```Shell
-make sample_test
+make mvcc_test
 ```
