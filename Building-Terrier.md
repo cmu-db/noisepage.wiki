@@ -9,6 +9,8 @@ For a build that has maximum performance, create a release build by executing th
     cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_WARNING_LEVEL=Production ..
     make -j4
 
+You will find a `terrier` binary under the `release` folder.
+
 If CMake is unable to locate LLVM on macOS, set the `LLVM_DIR` environment variable:
 
 	export LLVM_DIR=/usr/local/Cellar/llvm@6.0/6.0.1/lib/llvm-6.0
