@@ -6,13 +6,13 @@ To build and run **all** tests:
 
 ```Shell
 cmake -DCMAKE_BUILD_TYPE=Debug -DTERRIER_USE_ASAN=ON ..
-make -j4 check
+make -j4 unittest
 ```
 
 If you are on macOS, you may need to disable container overflow checks due to false positives like so:
 
 ```Shell
-ASAN_OPTIONS=detect_container_overflow=0 make -j4 check
+ASAN_OPTIONS=detect_container_overflow=0 make -j4 unittest
 ```
 
 The above commands perform parallel build and test. You can control the degree of parallelism by changing the value of the `-j` parameter with the number of cores you have.  
