@@ -8,7 +8,7 @@ This page outlines:
 The logging module provides the ability to control log output, per "module". This allows log output to be controlled such that one more modules of interest generate the desired level of log output, while other modules generate little or none. Verbosity for each module can be controlled at run time.
 
 ## Log output destination
-The default configuration is for all modules to send output to a common log destination. The default destination is a log file, log.txt.
+The default configuration is for all modules to send output to a common log destination. The default destination is the console.
 
 ## Log levels
 The following log levels are provided:
