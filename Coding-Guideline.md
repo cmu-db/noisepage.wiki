@@ -1,4 +1,4 @@
-## Directory Structure
+## Directory Structure and Namespaces
 
 In the project root directory, there are three major places where you will put code:
   * `src` -- This is where the bulk of the code for lives. Anything you expect to be compiled into the release should be here.
@@ -28,13 +28,40 @@ The directory structure of the `test` folder should generally reflect the direct
 
 Generally, there can be no code sharing between tests since they are different build targets. There are cases, however, where it makes sense for tests to share some common utility function. In that case, you can write a utility file under `test/util`.
 
-The `test/util` folder should have no sub-directories. In most cases, one test util file for every directory under `src` should suffice. (e.g. `test/util/storage_test_util.h`)
+The `test/util` folder should have no sub-directories. In most cases, one test util file for every directory under `src` should suffice. (e.g. `test/util/storage_test_util.h`) Sometimes it will make sense to have a `util` file for stand-alone modules (e.g. `test/include/util/random_test_util.h`).
 
 (TODO: Benchmarks, Nightly Tests)
 
 ### script
 ------
 TBD
+
+
+## Code Organization
+We strive to write modern c++ code (c++ 17), but c++ is a language with a lot of legacy features from the 80s. Certain guidelines must be followed to make the use of language features tasteful and elegant.
+
+### `.h` and `.cpp` files
+------
+Surprisingly, there is no universal standards on what to call c++ code files. In this project, we will use `.h` for headers, inside the various `/include` directories, and `.cpp` for the implementation. 
+
+When possible, implementation should be separated between `.h` and `.cpp` files, as this will make the compilation process much faster and hassle-free. Documentation should be written in the `.h` files. There are a couple of exceptions to this rule:
+  - One-liners or otherwise boilerplate code that is unlikely to change. What constitutes a one-liner is somewhat ambiguous and can be subjective, but > 5 lines would not pass the smell test.
+  - Templates. The c++ compiler generates instantiations of actual code based on the template given, and may need this information in the compilation units themselves, thus requiring all definition to be present in the included header. There are two solutions to this: either write all of the template code in the header or explicitly instantiate templates. Because doing the latter is painful, we generally will write those definitions in-place.
+
+### Forward Declaration
+------
+When referring to some object only by reference, object or some template arguments, it is not necessary that the code knows its structure. As a result, we do not necessarily need to provide its complete declaration with members and methods (i.e. #include), but can get away with a hint that such a class exist. Example is given below:
+
+```c++
+class Foo;
+...
+void DoSomething(Foo *foo);  // compiles
+void DoSomethingElse(Foo *foo) {
+  foo->bar();  // error, member access into opaque type
+}
+...
+```
+Doing this saves re-compilation time. As a rule of thumb, forward declare when possible in the header, but always include the actual headers in the `.cpp` file.
 
 ## Dependency Injection
 
@@ -44,7 +71,9 @@ Ask us how we know, but Singletons, and hard-coded dependencies in general, do w
 
 The solution is to use a specific style of coding to avoid having to deal with this. [Dependency Injection](http://boost-experimental.github.io/di/#what-is-dependency-injection) is a widely used paradigm in industry for this problem, and it is easier than it sounds.
 
-Although we don't have the need for a full DI framework yet, we should strive to write code in a one amenable to future changes. Read the article linked to above if you are interested, but otherwise, here is a quick example of how these things work. Suppose we want to write a LinkedList, but linked list nodes will be reused:
+Although we don't have the need for a full DI framework yet, we should strive to write code in a one amenable to future changes. There are certain exceptions to this: debug logging, and other similar tools for developers don't have to conform to this standard. In the general case though, all code should make all external dependencies explicit through DI-like programming style.
+
+Read the article linked to above if you are interested, but otherwise, here is a quick example of how these things work. Suppose we want to write a LinkedList, but linked list nodes will be reused:
 
 ```c++
 struct LinkedListNode {
