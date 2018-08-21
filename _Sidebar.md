@@ -16,7 +16,6 @@
 ### Tools
 * [CLion](https://github.com/cmu-db/terrier/wiki/Develop-and-Debug-with-CLion)
 * [[Git]]
-* [[GDB]]
 * [[Docker]]
 
 ### Dev Notes and Resources
