@@ -46,18 +46,18 @@ Please update or add a `.gitignore` file to exclude unwanted files (e.g. the bui
 
 ## Build System
 
-We use `cmake` for builds. In particular, we use `cmake` for automatically generating `Makefile` files. You will probably _not_ need to add file names to existing cmake files (with extension `CMakeLists.txt`) since the cmake script automatically collects all files with `cpp` extension. If you need to modify the CMake infrastructure, please see our [CMake details](https://github.com/cmu-db/terrier/wiki/CMake-Details).
+We use `cmake` for builds. In particular, we use `cmake` for automatically generating `Makefile` files. You will probably _not_ need to add file names to existing cmake files (with extension `CMakeLists.txt`) since the cmake script automatically collects all files with `cpp` extension. If you need to modify the CMake infrastructure, please see our [[CMake Details]].
 
 In case you are curious about `cmake`, here's a short [introduction](http://derekmolloy.ie/hello-world-introductions-to-cmake/).
 
 ## Compiler
 
-We use the `g++` compiler, which is part of the GNU compiler collection. [Here's](https://gcc.gnu.org/projects/cxx-status.html#cxx17) more information on the status of C++17 support in GCC. Here's a list of useful compiler flags:
+We support both GCC and the Apple-specific variant of Clang compilers, which is part of the GNU compiler collection. [Here's](https://gcc.gnu.org/projects/cxx-status.html#cxx17) more information on the status of C++17 support in GCC. Though compiler flags should be set using our CMake variables (see [[Development Builds]]), here are some common flags that you should be familiar with:
 
-* `-std=c++17`: Enables C++11 support
+* `-std=c++17`: Enables C++17 support
 * `-g`: Produces debugging information in the OS's native format.
 * `-ggdb`: Produces debugging information specifically intended for gdb.
-* `-O0`: Optimize option that reduces compilation time and makes debugging more reliable.
+* `-O0`: Optimize flag that reduces compilation time and makes debugging more reliable.
 * `-O3`: Increases both the compilation time and the performance of the generated code. Use this when running benchmarks.
 * `-Wall`: Generate helpful warnings. Do not ignore them! In fact, force yourself to deal with warnings by handling them as errors with the `-Werror` compiler flag.
 
@@ -67,7 +67,7 @@ We recommend you use an IDE for this project. A good one to use would be CLion. 
 
 ## Debugging Tools
 
-You should use a debugger to find any bugs where possible. Your IDE should come equipped with one. [Here's](https://github.com/cmu-db/terrier/wiki/GDB) some information if you insist on rolling your own.
+You should use a debugger to find any bugs where possible. Your IDE should come equipped with one.
 
 If your program behaves in "mysterious" (a.k.a. "non-deterministic" ways), `valgrind` is your friend. It can automatically detect many memory management and threading bugs. In particular, its `memcheck` tool is useful for finding illegal accesses to memory, uninitialized reads and much more. Check out this [blog post](http://billiob.net/blog//20140330_vgdb.html) on the interaction between GDB and Valgrind.
 
@@ -81,7 +81,7 @@ You should write unit test cases for each class/algorithm that you have added or
 
 ## Profilers
 
-Profilers help better understand the performance of Peloton and the environment in which it is running. We suggest `perf` and `strace` tools for profiling.
+Profilers help better understand the performance of Terrier and the environment in which it is running. We suggest `perf` and `strace` tools for profiling.
  
 ## Terminal Multiplexer
 
