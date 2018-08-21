@@ -63,8 +63,29 @@ void DoSomethingElse(Foo *foo) {
 ```
 Doing this saves re-compilation time. As a rule of thumb, forward declare when possible in the header, but always include the actual headers in the `.cpp` file.
 
-## Dependency Injection
+### The "Wall of Text"
+------
+A "Wall of Text" is a dense, unstructured piece of code with few or no paragraph breaks. Here is an example extracted from our old codebase, verbatim:
 
+Needless to say, this is bad. You should not write one in our new codebase. Having dense code itself is not a problem, but the "Wall of Text" is usually a symptom of one of the following, more severe problems, ranked from least severe to most severe:
+
+'''c++
+...
+LeafDataNode(const KeyValuePair &p_item, NodeType p_type,
+                 const BaseNode *p_child_node_p,
+                 std::pair<int, bool> p_index_pair,
+                 const KeyNodeIDPair *p_low_key_p,
+                 const KeyNodeIDPair *p_high_key_p, int p_depth,
+                 int p_item_count)
+        : DeltaNode{p_type,       p_child_node_p, p_low_key_p,
+                    p_high_key_p, p_depth,        p_item_count},
+          item{p_item},
+          index_pair{p_index_pair} {}
+...
+'''
+
+### Dependency Injection
+------
 (More TBD)
 
 Ask us how we know, but Singletons, and hard-coded dependencies in general, do wonders to make a codebase hard to understand, hard to test, and hard to maintain.
@@ -133,17 +154,3 @@ int main() {
 ```
 
 To sum it up, dependency injection states that object creation and the logic be separated. This allows us to change the object without changing the logic. Of course, in practice, there is no need to be as strict about this; it might make sense, for example, for objects to create and own objects when the owned object is essential to functionality (e.g. rarely do we want to change a std::vector implementation, so creating a vector member in the object is fine). However, if the object in question logically is a different component, and it might make sense for the logic to be tested apart from the object, write the code in this way.
-
-## Code reuse
-(More TBD)
-
-If you are on this project, we should not need to explain to you why copy-and-pasting code is a bad idea. That being said, when deadlines start approaching, it is normal for people to start cutting corners.
-
-If you ever find yourself in the situation where you are about to copy and paste a body of code (more than a couple of lines), stop immediately and ask yourself the following questions:
-  * Is it the only time I will need to do it?
-  * Am I the only person who will need to do it?
-  * Is there no higher level abstraction for the block as whole?
-
-If you answer no to any of the questions (chances are you will), stop and write a function for said block of code, and leave enough documentation and extension points such that nobody will need to revisit this process.
-
-If you do not do so, chances are your code reviewer's eyes will bleed and they will ask you to do so. You are not cutting corners after all and you are causing pain to both yourself and your fellow students (professors).
