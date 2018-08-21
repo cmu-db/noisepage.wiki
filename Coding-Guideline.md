@@ -113,10 +113,13 @@ ResultType TestingSQLUtil::ExecuteSQLQuery(
 }
 ...
 ```
-Needless to say, this is bad. You should not write one in our new codebase. Having dense code itself is not a problem, but the "Wall of Text" is usually a symptom of one of the following, more severe problems, ranked from least severe to most severe:
+Needless to say, this is bad. You should not write one in our new codebase. Having dense code itself is not a problem, but the "Wall of Text" is usually a symptom of one of the following, more severe problems, ranked from least severe to most severe, with mitigation strategies:
 - Lack of meaningful logical blocks, comments, and readability features such as extra blank line between irrelevant statement groups.
-- Lack of abstraction in the code. Some of the code clutter may qualify for helper methods. 
+
+Solution: write code in logical blocks, clearly separated by an extra blank line, and prefixed with comments.
+- Lack of abstraction in the code. Some of the code clutter may qualify for helper methods. Longer methods might have been broken up into several smaller ones.
 - Copy-and-pasted code.
+
 
 ### Dependency Injection
 ------
