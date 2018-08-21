@@ -37,7 +37,7 @@ The `test/util` folder should have no sub-directories. In most cases, one test u
 TBD
 
 
-## Code Organization
+## Code Organization and Best Practice
 We strive to write modern c++ code (c++ 17), but c++ is a language with a lot of legacy features from the 80s. Certain guidelines must be followed to make the use of language features tasteful and elegant.
 
 ### `.h` and `.cpp` files
