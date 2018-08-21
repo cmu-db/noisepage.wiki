@@ -51,6 +51,6 @@ If you are not running natively on one of the above supported platforms:
     cd terrier/script/installation
     bash packages.sh
     ```
-    If you encounter permissions issues, run `brew doctor` and follow the instructions:
+    If you encounter permissions issues, run `brew doctor` and follow the instructions.
 
 4. Proceed to [[Building Terrier]].
