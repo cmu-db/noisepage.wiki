@@ -66,23 +66,57 @@ Doing this saves re-compilation time. As a rule of thumb, forward declare when p
 ### The "Wall of Text"
 ------
 A "Wall of Text" is a dense, unstructured piece of code with few or no paragraph breaks. Here is an example extracted from our old codebase, verbatim:
-
+```c++
+...
+ResultType TestingSQLUtil::ExecuteSQLQuery(
+    const std::string query, std::vector<ResultValue> &result,
+    std::vector<FieldInfo> &tuple_descriptor, int &rows_changed,
+    std::string &error_message) {
+  LOG_TRACE("Query: %s", query.c_str());
+  // prepareStatement
+  std::string unnamed_statement = "unnamed";
+  auto &peloton_parser = parser::PostgresParser::GetInstance();
+  auto sql_stmt_list = peloton_parser.BuildParseTree(query);
+  PELOTON_ASSERT(sql_stmt_list);
+  if (!sql_stmt_list->is_valid) {
+    return ResultType::FAILURE;
+  }
+  auto statement = traffic_cop_.PrepareStatement(unnamed_statement, query,
+                                                 std::move(sql_stmt_list));
+  if (statement.get() == nullptr) {
+    traffic_cop_.setRowsAffected(0);
+    rows_changed = 0;
+    error_message = traffic_cop_.GetErrorMessage();
+    return ResultType::FAILURE;
+  }
+  // ExecuteStatment
+  std::vector<type::Value> param_values;
+  bool unnamed = false;
+  std::vector<int> result_format(statement->GetTupleDescriptor().size(), 0);
+  // SetTrafficCopCounter();
+  counter_.store(1);
+  auto status = traffic_cop_.ExecuteStatement(statement, param_values, unnamed,
+                                              nullptr, result_format, result);
+  if (traffic_cop_.GetQueuing()) {
+    ContinueAfterComplete();
+    traffic_cop_.ExecuteStatementPlanGetResult();
+    status = traffic_cop_.ExecuteStatementGetResult();
+    traffic_cop_.SetQueuing(false);
+  }
+  if (status == ResultType::SUCCESS) {
+    tuple_descriptor = statement->GetTupleDescriptor();
+  }
+  LOG_TRACE("Statement executed. Result: %s",
+            ResultTypeToString(status).c_str());
+  rows_changed = traffic_cop_.getRowsAffected();
+  return status;
+}
+...
+```
 Needless to say, this is bad. You should not write one in our new codebase. Having dense code itself is not a problem, but the "Wall of Text" is usually a symptom of one of the following, more severe problems, ranked from least severe to most severe:
-
-'''c++
-...
-LeafDataNode(const KeyValuePair &p_item, NodeType p_type,
-                 const BaseNode *p_child_node_p,
-                 std::pair<int, bool> p_index_pair,
-                 const KeyNodeIDPair *p_low_key_p,
-                 const KeyNodeIDPair *p_high_key_p, int p_depth,
-                 int p_item_count)
-        : DeltaNode{p_type,       p_child_node_p, p_low_key_p,
-                    p_high_key_p, p_depth,        p_item_count},
-          item{p_item},
-          index_pair{p_index_pair} {}
-...
-'''
+- Lack of meaningful logical blocks, comments, and readability features such as extra blank line between irrelevant statement groups.
+- Lack of abstraction in the code. Some of the code clutter may qualify for helper methods. 
+- Copy-and-pasted code.
 
 ### Dependency Injection
 ------
