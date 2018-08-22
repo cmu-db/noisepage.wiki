@@ -1,17 +1,22 @@
-## Prerequisites
+### Before Opening Your PR
+Pull requests are automatically tested in our Continuous Integration environment. You can avoid
+automated failures by running the following checks and addressing any issues they reveal:
 
-[TODO: Docs are lying until we get Jenkins set up.]  
-[TODO: Once benchmarks are running on Jenkins, describe the allowed performance regression level.]
+    make format
+    make check-lint
+    make check-clang-tidy
+    make unittest
 
-## Before Opening Your PR
+Use `debug` build type, `checkin` warning level, and AddressSanitizer enabled. For more detail on these flags, see the [[Development Builds]] page.
 
+In addition, you should verify that Doxygen builds the documentation correctly. In the `apidoc` directory, ensure that `doxygen Doxyfile.in` runs without errors.
 
 ### Continuous Integration
 
 We currently use [Travis](https://travis-ci.org/), [Jenkins](https://jenkins.io/) and [Coveralls](https://coveralls.io/) for our Continuous Integration.
 
 - Travis quickly checks the code for formatting, style and best-practice issues.
-- If Travis passes, Jenkins will run the full test suite. Jenkins will then trigger the Coveralls build.
+- If Travis passes, Jenkins will run the full test suite. Jenkins will then generate Coveralls data.
 
 We require all pull requests to pass Travis, Jenkins and Coveralls prior to merging.
 
@@ -22,7 +27,8 @@ The checks run for each CI system are:
 - Travis CI
   - make check-clang-tidy
   - make check-format
-  - make lint
+  - make check-lint
+  - doxygen
 - Jenkins
   - make
   - make unittest
@@ -52,7 +58,11 @@ When filing issues or opening PRs, you should always tag them with the appropria
 (TODO: describe labels)
 
 ## Code Review
-TBD
+Once a pull request completes Continuous Integration and has been tagged `ready-to-review`, it should be reviewed by developers familiar with the system component impacted by the changes. Reviewers should follow the following rough guideline:
+* Don't just view the diff on Github, as these views often lack context and make it difficult to spot larger code design issues. View the modified files in their totality, and clone large PRs locally.
+* Check the documentation. Just because it passes the Doxygen compilation check doesn't mean that the documentation is comprehensive or accurate. Could a new developer still follow the behavior of the changes?
+* Check the test cases. Do they exercise common scenarios as well as edge cases? Is their behavior obvious or documented enough that a developer could use the test cases to debug issues that arise in the future?
+* Check the Coveralls results in detail. If the changes are not being exercised then it usually means that either the code is not correct or the tests are not thorough enough — sometimes both.
 
 ## After you merge
 (TODO: describe nightly tests and the process of putting out fire if nightly build fails)
