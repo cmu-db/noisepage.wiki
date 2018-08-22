@@ -3,7 +3,10 @@
 [TODO: Docs are lying until we get Jenkins set up.]  
 [TODO: Once benchmarks are running on Jenkins, describe the allowed performance regression level.]
 
-### Overview
+## Before Opening Your PR
+
+
+### Continuous Integration
 
 We currently use [Travis](https://travis-ci.org/), [Jenkins](https://jenkins.io/) and [Coveralls](https://coveralls.io/) for our Continuous Integration.
 
