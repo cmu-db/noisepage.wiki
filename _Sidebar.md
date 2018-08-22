@@ -19,5 +19,5 @@
 * [[Git]]
 * [[Docker]]
 
-### Dev Notes and Resources
+### Misc
 * [[CMake Details]]
