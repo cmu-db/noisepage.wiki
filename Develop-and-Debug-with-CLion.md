@@ -17,7 +17,7 @@
 * Go to `File > Settings...` (`CLion > Preferences...` on macOS) and then `Editor > Code Style > C/C++`. Go to `Set from... > Predefined Style > Google`. You should rely on scripts for formatting, but this will make CLion closely adhere to our preferred style while you work.
 
 # Debug
-* Use the [CLion's built-in debugger](https://blog.jetbrains.com/clion/2015/05/debug-clion/) to set breakpoints and step through the code.
+* Use [CLion's built-in debugger](https://blog.jetbrains.com/clion/2015/05/debug-clion/) to set breakpoints and step through the code.
 
 # Tips
 * CLion caches the CMake project files, so if you add or remove files you'll want to refresh the build settings be going to `Tools > CMake > Reset Cache and Reload Project`.
