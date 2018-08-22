@@ -1,4 +1,4 @@
-## Build Types
+### Build Types
 The `CMAKE_BUILD_TYPE` flag can be configured as:
 * `debug`: The default warning level for builds. Debug symbols are retained, and no optimizations are applied. Approximate to `-ggdb -O0`
 * `release`: Debug symbols are stripped, and all optimizations are applied. Approximate to `-DNDEBUG -O3`
@@ -7,7 +7,7 @@ The `CMAKE_BUILD_TYPE` flag can be configured as:
 
 You can change the build type by passing `-DCMAKE_BUILD_TYPE=<setting>` to CMake.
 
-## Warning Levels
+### Warning Levels
 Our CMake system has a `BUILD_WARNING_LEVEL` flag to adjust predefined warning levels. The available settings are:
 * `checkin`: The default warning level for builds. Warnings are reported as errors. Approximate to `-Wall -Werror`
 * `production`: Warnings are not reported as errors. Approximate to `-Wall`
@@ -15,7 +15,7 @@ Our CMake system has a `BUILD_WARNING_LEVEL` flag to adjust predefined warning l
 
 You can change the warning level by passing `-DBUILD_WARNING_LEVEL=<setting>` to CMake.
 
-## Build Targets
+### Build Targets
 Developers should familiarize themselves with the following `make` targets:
 * `terrier`: builds the terrier binary and its dependencies.
 * `unittest`: builds our Google Test suite, executes them, and summarizes the results.
@@ -35,10 +35,10 @@ We have the following CMake flags to enable [Google's Sanitizers](https://github
 
 You can enable Sanitizers by passing `-D<sanitizer flag>=ON` to CMake.
 
-## Memcheck
+### Memcheck
 We have a `TERRIER_TEST_MEMCHECK` CMake flag to enable [Valgrind's Memcheck](http://valgrind.org/docs/manual/mc-manual.html) on the Google Test suite. You can enable it by passing `-DTERRIER_TEST_MEMCHECK=ON` to CMake.
 
-## Continuous Integration
+### Continuous Integration
 
 Pull requests are run through travis-ci and Jenkins for continuous integration.  You can avoid
 build failures by running the following checks before submitting your pull request:
