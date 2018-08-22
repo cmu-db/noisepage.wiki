@@ -22,11 +22,10 @@ Developers should familiarize themselves with the following `make` targets:
 * `runbenchmark`: builds our Google Benchmark suite, executes them, and summarizes the results.
 
 See our [[Testing]] page for more details.
-* `check-clang-tidy`: Runs `clang-tidy` with our rules on the `src`, `benchmark`, `test` folder and summarizes the results.
-* `check-format`: Runs `clang-format` with our rules on the `src` folder and summarizes the results.
-* `format`: Runs `clang-format` with our rules on the `src` folder and fixes any issues.
-
-See our [[Formatting]] page for more details.
+* `check-clang-tidy`: Runs `clang-tidy` with our rules on the `src`, `benchmark`, `test` folders and summarizes the results.
+* `check-format`: Runs `clang-format` with our rules on the `src`, `benchmark`, and `test` folders and summarizes the results.
+* `check-lint`: Runs `cpplint.py` with our rules on the `src`, `benchmark`, and `test` folders and summarizes the results.
+* `format`: Runs `clang-format` with our rules on the `src`, `benchmark`, and `test` folders and fixes any issues.
 
 ## Sanitizers
 We have the following CMake flags to enable [Google's Sanitizers](https://github.com/google/sanitizers):
