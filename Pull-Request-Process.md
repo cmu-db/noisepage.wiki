@@ -53,16 +53,24 @@ To ensure that you pass the CI checks, run these commands before you commit. Not
 Note that these checks are not comprehensive, e.g. the above tools struggle to enforce good whitespace habits. We rely on you and on code review to keep the codebase clean.
 
 ## Labels
-When filing issues or opening PRs, you should always tag them with the appropriate tags, to make it easier for everyone to keep track of what's going on.
-
-(TODO: describe labels)
+When filing issues or opening PRs, you should always tag them appropriately to make it easier for everyone to keep track of what's going on. The common tags are:
+* `best-practice`: style fixes or refactors
+* `bug`: fixes incorrect behavior
+* `feature`: adds a new feature
+* `in-progress`: not ready to be reviewed or merged
+* `infrastructure`: CMake, third party dependencies, and Continuous Integration changes
+* `performance`: optimizes Terrier performance
+* `ready-for-review`: passes CI, and is ready for code review
+* `ready-to-merge`: passes CI and code review, and is ready for merge
+* `tests`: test infrastructure (Google Test, Google Benchmark, JUnit) changes
 
 ## Code Review
-Once a pull request completes Continuous Integration and has been tagged `ready-to-review`, it should be reviewed by developers familiar with the system component impacted by the changes. Reviewers should follow the following rough guideline:
-* Don't just view the diff on Github, as these views often lack context and make it difficult to spot larger code design issues. View the modified files in their totality, and clone large PRs locally.
-* Check the documentation. Just because it passes the Doxygen compilation check doesn't mean that the documentation is comprehensive or accurate. Could a new developer still follow the behavior of the changes?
+Once a pull request completes Continuous Integration and has been tagged `ready-to-review`, it should be reviewed by developers familiar with the system component impacted by the changes. Reviewers should follow the following guidelines:
+* Don't just view the diff on Github as these views often lack context and make it difficult to spot larger code design issues. View the modified files in their totality, and clone large PRs locally.
+* Check the documentation. Just because a PR passes the Doxygen check doesn't mean that the documentation is comprehensive or accurate. Could a new developer still follow the behavior of the changes?
 * Check the test cases. Do they exercise common scenarios as well as edge cases? Is their behavior obvious or documented enough that a developer could use the test cases to debug issues that arise in the future?
 * Check the Coveralls results in detail. If the changes are not being exercised then it usually means that either the code is not correct or the tests are not thorough enough — sometimes both.
+* Do the changes adhere to developer guidelines with respect to file structure, program behavior, and code style?
 
 ## After you merge
 (TODO: describe nightly tests and the process of putting out fire if nightly build fails)
