@@ -20,4 +20,4 @@
 * Use [CLion's built-in debugger](https://blog.jetbrains.com/clion/2015/05/debug-clion/) to set breakpoints and step through the code.
 
 # Tips
-* CLion caches the CMake project files, so if you add or remove files you'll want to refresh the build settings be going to `Tools > CMake > Reset Cache and Reload Project`.
+* CLion caches the CMake project files, so if you add or remove files you'll want to refresh the build settings by going to `Tools > CMake > Reset Cache and Reload Project`.
