@@ -1,5 +1,5 @@
 ## Build Types
-Our `CMAKE_BUILD_TYPE` flag is configured as:
+The `CMAKE_BUILD_TYPE` flag can be configured as:
 * `debug`: The default warning level for builds. Debug symbols are retained, and no optimizations are applied. Approximate to `-ggdb -O0`
 * `release`: Debug symbols are stripped, and all optimizations are applied. Approximate to `-DNDEBUG -O3`
 * `fastdebug`: Debug symbols are retained, and safe optimizations are applied. Approximate to `-ggdb -O1`
