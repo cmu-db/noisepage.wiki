@@ -65,7 +65,7 @@ When filing issues or opening PRs, you should always tag them appropriately to m
 * `tests`: test infrastructure (Google Test, Google Benchmark, JUnit) changes
 
 ## Code Review
-Once a pull request completes Continuous Integration and has been tagged `ready-to-review`, it should be reviewed by developers familiar with the system component impacted by the changes. Reviewers should follow the following guidelines:
+Once a pull request completes Continuous Integration and has been tagged `ready-to-review`, it should be reviewed by developers familiar with the system component(s) impacted by the changes. Reviewers should follow the following guidelines:
 * Don't just view the diff on Github as these views often lack context and make it difficult to spot larger code design issues. View the modified files in their totality, and clone large PRs locally.
 * Check the documentation. Just because a PR passes the Doxygen check doesn't mean that the documentation is comprehensive or accurate. Could a new developer still follow the behavior of the changes?
 * Check the test cases. Do they exercise common scenarios as well as edge cases? Is their behavior obvious or documented enough that a developer could use the test cases to debug issues that arise in the future?
