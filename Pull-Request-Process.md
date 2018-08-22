@@ -72,5 +72,8 @@ Once a pull request completes Continuous Integration and has been tagged `ready-
 * Check the Coveralls results in detail. If the changes are not being exercised then it usually means that either the code is not correct or the tests are not thorough enough — sometimes both.
 * Do the changes adhere to developer guidelines with respect to file structure, program behavior, and code style?
 
+## Merge conflicts
+The submitter is generally responsible for keeping their branch up to date and free of merge conflicts. Old branches without merge conflicts may be updated by a repository admin, but the submitted should be proactive about their PRs. Any PRs with merge conflicts will be tagged `in-progress` and need to be reviewed again after conflicts are resolved.
+
 ## After you merge
 (TODO: describe nightly tests and the process of putting out fire if nightly build fails)
