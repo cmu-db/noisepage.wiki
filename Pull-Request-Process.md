@@ -67,10 +67,10 @@ When filing issues or opening PRs, you should always tag them appropriately to m
 ## Code Review
 Once a pull request completes Continuous Integration and has been tagged `ready-to-review`, it should be reviewed by developers familiar with the system component(s) impacted by the changes. Reviewers should follow the following guidelines:
 * Don't just view the diff on Github as these views lack context and make it difficult to spot larger code design issues. View the modified files in their totality, and clone large PRs locally.
+* Do the changes adhere to developer guidelines with respect to file structure, program behavior, and code style? Basically, look for code style issues that our automated tools can't catch.
 * Check the documentation. Just because a PR passes the Doxygen check doesn't mean that the documentation is comprehensive or accurate. Could a new developer still follow the behavior of the changes?
 * Check the test cases. Do they exercise common scenarios as well as edge cases? Is their behavior obvious or documented enough that a developer could use the test cases to debug issues that arise in the future?
 * Check the Coveralls results in detail. If the changes are not being exercised then it usually means that either the code is not correct or the tests are not thorough enough — sometimes both.
-* Do the changes adhere to developer guidelines with respect to file structure, program behavior, and code style?
 
 ## Merge conflicts
 The submitter is generally responsible for keeping their branch up to date and free of merge conflicts. Old branches without merge conflicts may be updated by a repository admin, but the submitted should be proactive about their PRs. Any PRs with merge conflicts will be tagged `in-progress` and need to be reviewed again after conflicts are resolved.
