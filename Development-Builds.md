@@ -44,7 +44,7 @@ Pull requests are run through travis-ci and Jenkins for continuous integration. 
 build failures by running the following checks before submitting your pull request:
 
     make format
-    make lint
+    make check-lint
     make check-clang-tidy
     make unittest
 
