@@ -2,7 +2,7 @@
 * CLion: Use CMU .edu email to get free, renewable 1-year license for [CLion Professional Edition](https://www.jetbrains.com/student/)
 
 # Setup
-* In CLion, select **Check out from Version Control > Git**, clone the repository. Alternatively, clone the repository, choose **Open** and select the top level project directory.
+* In CLion, select **Check out from Version Control > Git**, clone the repository. Alternatively, if you've already cloned the repository, choose **Open** and select the top level project directory.
 * Go to `File > Settings...` (`CLion > Preferences...` on macOS)
 	* Go to `Build, Execution, Deployment > CMake`. Create as many build profiles as you need. We recommend at least the following 3 for developers:
 		* For development: `Build type: Debug`, `CMake options: -DTERRIER_USE_ASAN=ON`
