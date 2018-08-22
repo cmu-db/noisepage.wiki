@@ -6,9 +6,9 @@
 * [[Building Terrier]]
 
 ### Development
-* [Before You Start](https://github.com/cmu-db/terrier/wiki/Before-You-Start)
+* [[Before You Start]]
 * [[Development Builds]]
-* [Coding Guideline](https://github.com/cmu-db/terrier/wiki/Coding-Guideline)
+* [[Coding Guideline]]
 * [[Documentation]]
 * [[Testing]]
 * [[Pull Request Process]]
@@ -19,5 +19,4 @@
 * [[Docker]]
 
 ### Dev Notes and Resources
-* [Dev Machines](https://github.com/cmu-db/terrier/wiki/Dev-Machines)
 * [[CMake Details]]
