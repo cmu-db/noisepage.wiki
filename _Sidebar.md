@@ -9,6 +9,7 @@
 * [[Before You Start]]
 * [[Development Builds]]
 * [[Coding Guideline]]
+* [[Debug Logging]]
 * [[Documentation]]
 * [[Testing]]
 * [[Pull Request Process]]
