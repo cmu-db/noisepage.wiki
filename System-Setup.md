@@ -14,26 +14,20 @@ If you are not running natively on one of the above supported platforms:
 
 ## Ubuntu Setup
 
-1. Install git:
-
-    ```sh
-    sudo apt install git
-    ```
-
-2. Clone the Terrier repository:
+1. Clone the Terrier repository:
 
     ```sh
     git clone --recursive https://github.com/cmu-db/terrier.git
     ```
 
-3. Install the [package dependencies](https://github.com/cmu-db/terrier/blob/master/script/installation/packages.sh):
+2. Install the [package dependencies](https://github.com/cmu-db/terrier/blob/master/script/installation/packages.sh):
 
     ```sh
     cd terrier/script/installation
     sudo bash packages.sh
     ```
 
-4. Proceed to [[Building Terrier]].
+3. Proceed to [[Building Terrier]].
 
 ## macOS Setup
 
