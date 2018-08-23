@@ -1,16 +1,16 @@
 ## Directory Structure and Namespaces
 
 ### Code directories
-  * `src` -- This is where the bulk of the code for lives. Anything you expect to be compiled into the release should be here.
-  * `benchmark` -- This is where Google Benchmarks and their utility code reside. `src` should not have dependency going into `benchmark`.
-  * `test` -- This is where Google Tests and their utility code reside. `src` should not have dependency going into `test`. `benchmark` may have dependency going into `test`.
-  * `third_party` -- This is where code not written by us resides.
+  * `src`: This is where the bulk of the code for lives. Anything you expect to be compiled into the release should be here.
+  * `benchmark`: This is where Google Benchmarks and their utility code reside. `src` should not have dependency going into `benchmark`.
+  * `test`: This is where Google Tests and their utility code reside. `src` should not have dependency going into `test`. `benchmark` may have dependency going into `test`.
+  * `third_party`: This is where code not written by us resides.
 
 ### Infrastructure directories
-  * `script` -- Scripts that support development and testing lives. (e.g. dependency installation).
-  * `apidoc` -- Doxygen-related files. Build documentation by executing `doxygen Doxyfile.in` in this directory.
-  * `build-support` -- Files that support Continuous Integration CMake targets (lint, format, etc.).
-  * `cmake_modules` -- CMake scripts for the build infrastructure.
+  * `script`: Scripts that support development and testing lives. (e.g. dependency installation).
+  * `apidoc`: Doxygen-related files. Build documentation by executing `doxygen Doxyfile.in` in this directory.
+  * `build-support`: Files that support Continuous Integration CMake targets (lint, format, etc.).
+  * `cmake_modules`: CMake scripts for the build infrastructure.
 
 Almost never will you need to create new directories outside of these. Here are guidelines for adding files to each.
 
