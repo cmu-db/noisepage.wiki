@@ -70,6 +70,10 @@ void DoSomethingElse(Foo *foo) {
 ```
 Doing this saves re-compilation time. As a rule of thumb, forward declare when possible in the header, but always include the actual headers in the `.cpp` file.
 
+### Assertions
+------
+`TERRIER_ASSERT`s should be placed anywhere you believe there to be a runtime invariant that should be enforced, particularly at the start of a function body that has constraints on its input parameters. These serve as self-documenting code, and will help catch bugs if other developers call into your functions with invalid input.
+
 ### Globals
 ------
 Globals should almost never be used in our code base. They make dependencies hidden, namespaces polluted, and can cause unintentional link-time headaches for the less compiler-savvy.
