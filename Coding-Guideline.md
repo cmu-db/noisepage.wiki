@@ -155,7 +155,7 @@ void Update(uint16_t offset, col_id id);
 ...
 for (uint16_t i = 0; i < num_cols; i++) {
   col_id id = projection_list[i];
-  Update(col_id, i)  \\ Oops
+  Update(col_id, i)  // Oops
 }
 ```
 
@@ -166,7 +166,7 @@ STRONG_TYPEDEF(col_id, uint16_t);
 ...
 for (uint16_t i = 0; i < num_cols; i++) {
   col_id id = projection_list[i];
-  Update(col_id, i)  \\ Compile time error
+  Update(col_id, i)  // Compile time error
 }
 ```
 
