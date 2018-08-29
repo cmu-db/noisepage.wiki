@@ -137,6 +137,47 @@ Needless to say, this is bad. You should not write one in our new codebase. Havi
 
 - Copy-and-pasted code. **Solution**: DON'T
 
+### Strong Typedefs
+------
+A strong typedef is simply a typedef that is opaque to the compiler, and cannot be implicit converted to and from its underlying types. To make this more concrete:
+```c++
+using my_int = int64_t;
+...
+my_int foo = 64;  // okay
+int64_t bar = foo;  // okay
+foo = bar  // still okay
+```
+
+This leads to problems. Namely the following situation:
+```c++
+using col_id = uint16_t;
+void Update(uint16_t offset, col_id id);
+...
+for (uint16_t i = 0; i < num_cols; i++) {
+  col_id id = projection_list[i];
+  Update(col_id, i)  \\ Oops
+}
+```
+
+A strong typedef solves this by forcing the compiler to not know about the underlying type. (You can find the implementation under `src/include/common/typedef.h`) To use it:
+
+```c++
+STRONG_TYPEDEF(col_id, uint16_t);
+...
+for (uint16_t i = 0; i < num_cols; i++) {
+  col_id id = projection_list[i];
+  Update(col_id, i)  \\ Compile time error
+}
+```
+
+To get the underlying value out of a strong typedef, use the `!` operator. The typename works as a constructor as well. A simple example:
+
+```c++
+col_id id(42);
+uint16_t foo = !id;  // foo is now 42
+```
+
+Most of the operators on an integer still makes sense on a strong typedef as well, with some additional restrictions pertaining to types. (can only compare `col_id` to other `col_id`, can only add a real integer to a `col_id` instead of adding a `col_id` to a `col_id`, etc.)
 
 ### Dependency Injection
 ------
