@@ -13,4 +13,4 @@ You will find a `terrier` binary under the `release` folder.
 
 If CMake is unable to locate LLVM on macOS, set the `LLVM_DIR` environment variable:
 
-	export LLVM_DIR=/usr/local/Cellar/llvm@6.0/6.0.1/lib/llvm-6.0
+	export LLVM_DIR=/usr/local/Cellar/llvm@6/6.0.1
