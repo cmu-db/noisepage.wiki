@@ -14,6 +14,9 @@
 * [[Testing]]
 * [[Pull Request Process]]
 
+### Design Docs
+* [[Storage Engine Design]]
+
 ### Tools
 * [CLion](https://github.com/cmu-db/terrier/wiki/Develop-and-Debug-with-CLion)
 * [[Git]]
