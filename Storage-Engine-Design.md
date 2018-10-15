@@ -231,7 +231,7 @@ buffer, and add it to the queue before requesting a fresh one to use for later u
 one last record, the commit record, into the buffer and manually add the buffer to the log manager's queue.
 
 The log manager is then free to process the queue at its own pace. The only catch is that because the database is not allowed to report
-that a transcation committed (report as in write a response back to the client. We are free to assume that the transaction committed in the
+that a transaction committed (report as in write a response back to the client. We are free to assume that the transaction committed in the
 system itself), the log manager will take in a callback function with every committing transaction, which it promises to invoke when the
 commit record is persistent on disk. Records from a single transaction are guaranteed to appear in the record buffer in order, in this setup,
 so we don't bother with numbering the records. The log manager essentially wakes up periodically to go through the queue and serialize the
