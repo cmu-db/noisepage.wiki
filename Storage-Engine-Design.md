@@ -1,7 +1,7 @@
 ## Basics
 The storage engine is designed to be an in-memory column store, organized in 1 MB blocks.
 It is fully integrated with a cocurrency control system and a garbage collection mechanism. We use HyPer-style MV-OCC,
-with delta-storage, newest-to-oldest and in-place updates. Currently only snapshot isolation is implemented. Read
+with delta-storage, newest-to-oldest and in-place updates. Currently only snapshot isolation is implemented, and thus there is no need for a validation phase yet. Read
 [this paper](https://15721.courses.cs.cmu.edu/spring2018/papers/06-mvcc2/p677-neumann.pdf) for more detail.
 
 ## Block Organization
