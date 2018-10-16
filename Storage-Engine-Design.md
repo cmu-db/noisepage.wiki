@@ -86,7 +86,45 @@ In its current form, the `DataTable` is a simple "key"-value store that is also 
 in quotes because we use a `TupleSlot` as a key to lookup a tuple, which is not supplied by the client and actually represents a physical
 location in memory.
 
-So far, we only implement tuple-at-a-time access, but plan to add verctorized access soon.
+### ProjectedRow and ProjectedColumns
+------
+As a delta-storage system, the concept of a partial image of a tuple is central to the storage engine. Normally, we use
+`ProjectedRow` to represent a partial tuple. A `ProjectedRow` is not really a full object, but a reinterpereted piece of
+memory assumed to have the following layout:
+
+```
+ -------------------------------------------------------------------------------
+ | size | num_cols | col_id1 | col_id2 | ... | val1_offset | val2_offset | ... |
+ -------------------------------------------------------------------------------
+ | null-bitmap (pad up to byte) | val1 | val2 | ...                            |
+ -------------------------------------------------------------------------------
+```
+
+We use this structure both as input and output for the storage engine, and embedded into redo and undo records for use
+in the concurrency control system.
+
+Analogous to `ProjectedRow` is the concept of `ProjectedColumns`, except that these objects hold multiple tuples at the
+same time, and is laid out contiguously on each column. To make this more concrete, the memory layout of `ProjectedColumns`:
+
+```
+ -----------------------------------------------------------------------
+ | size | max_tuples | num_tuples | num_cols | col_id1 | col_id2 | ... |
+ -----------------------------------------------------------------------
+ | val1_offset | val2_offset | ... | TupleSlot_1 | TupleSlot_2 |  ...  |
+ -----------------------------------------------------------------------
+ | null-bitmap, col_id1 | val1, col_id1 | val2, col_id1 |      ...     |
+ -----------------------------------------------------------------------
+ | null-bitmap, col_id1 | val1, col_id2 | val2, col_id2 |      ...     |
+ -----------------------------------------------------------------------
+ |                                ...                                  |
+ -----------------------------------------------------------------------
+```
+We use this structure when providing vectorized access to stored data, such as on a sequential scan. The reason we need
+to do this is because as a delta-store, we will always need to materialize a tuple before processing. This also means
+that a filled `ProjectedColumns` object is guaranteed to not have any holes within it, i.e. the tuples are always
+filled out from position 0 to `num_tuples`, with their source `TupleSlot` in the corresponding position on the list
+of `TupleSlot`s
+
 
 ## Concurrency Control
 We use HyPer-style multi-version concurrency control for our system. The concurrency control system is delta based
@@ -233,7 +271,8 @@ one last record, the commit record, into the buffer and manually add the buffer 
 The log manager is then free to process the queue at its own pace. The only catch is that because the database is not allowed to report
 that a transaction committed (report as in write a response back to the client. We are free to assume that the transaction committed in the
 system itself), the log manager will take in a callback function with every committing transaction, which it promises to invoke when the
-commit record is persistent on disk. Records from a single transaction and dependent commit records from different transactions are guaranteed to appear in the record buffer in order, in this setup,
-so we don't bother with numbering the records. The log manager essentially wakes up periodically to go through the queue and serialize the
-records from their in-memory format to their on-disk format (currently the same, but will most likely change), calling the registered
-callback whenever a commit record is being flushed. The callbacks are embedded C-function pointers in the commit record for performance reasons.
+commit record is persistent on disk. Records from a single transaction and dependent commit records from different transactions are guaranteed
+to appear in the record buffer in order, in this setup, so we don't bother with numbering the records. The log manager essentially wakes up
+periodically to go through the queue and serialize the records from their in-memory format to their on-disk format (currently the same, but will
+most likely change in the future), calling the registered callback whenever a commit record is being flushed. The callbacks are embedded C-function
+pointers in the commit record for performance reasons.
