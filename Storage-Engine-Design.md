@@ -152,17 +152,16 @@ a HyPer style transaction id. Aborting transactions don't receive a commit times
 ------
 Our concurrency control system is generally lock-free, with the exception of transaction begins and ends, where the
 transaction manager has to update global data structures atomically. For every tuple, we keep a special column
-called the "version vector" that stores a physical pointer, which would form a singly linked list of undp records.
-It is easy to maintain the said linked list, as known as the version chain, in a lock-free manner. The column is
+called the "version vector" that stores a physical pointer, which would form a singly linked list of undo records.
+It is easy to maintain the said linked list, known as the version chain, in a lock-free manner. The column is
 simply null if no older version is visible. Every version chain node, or an undo record, stores a physical
 "before image" of the tuple modified, as well as the timestamp of the transaction that modified it. The timestamp
 is either the transaction's id or the commit timestamp for committed transactions.
 
-On a tuple read, the reading thread first materializes the latest version into the ouput buffer, and then follows
+On a tuple read, the reading thread first materializes the latest version into the output buffer, and then follows
 the version chain, copying relevant before-images into the buffer, until a version that is visible has been
 constructed from the version chain, and the buffer is returned. Uncommited versions will not be read because the
-timestamp on the version will be larger than any running transaction's begin timestamp. There is special case logic
-so that an uncommitted transaction can read its own changes.
+timestamp on the version will be larger than any running transaction's begin timestamp. There is special case logic so that an uncommitted transaction can read its own changes.
 
 On a tuple update, the updating thread first copies the current version of the tuple into an undo record, and then
 attempts to atomically prepend the record to the version chain. Note that HyPer, and by extension, us, does not
@@ -228,7 +227,7 @@ collector is then a simple background thread that periodically polls from the tr
 processes the finished transactions.
 
 Two passes are required to fully deallocate a transaction context. On the first pass, the garbage collector will
-look at the oldest transaction in the system that is still running, identify committed tranactions whose undo
+look at the oldest transaction in the system that is still running, identify committed transactions whose undo
 records are no longer visible to the running transactions (that is, no transaction in the system started before
 the transaction committed), and unlink them from the version chain. However, running transactions can still be
 traversing the version chain and landing on the node, so we cannot safely deallocate or reuse this piece of memory.
@@ -242,7 +241,7 @@ unlinked versions). We refer to this as the deallocation phase.
 Two caveats of note:
 - An aborted transaction essentially goes through the unlink phase as soon as the abort takes place, and goes
   straight to the deallocation phase in the garbage collector.
-- The deallocation is not very aggresive. Throughout the code we have made decisions to back off and come back later
+- The deallocation is not very aggressive. Throughout the code we have made decisions to back off and come back later
   when deallocating a record may result in races that needs complex resolution, to ensure correctness. This keeps up well
   enough in the absence of long running transactions; however, in an HTAP environment, long running transactions can be
   detrimental to our garbage collector. Luckily there are known optimization for this problem.
