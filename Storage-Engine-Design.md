@@ -1,6 +1,6 @@
 ## Basics
 The storage engine is designed to be an in-memory column store, organized in 1 MB blocks.
-It is fully integrated with a cocurrency control system and a garbage collection mechanism. We use HyPer-style MV-OCC,
+It is fully integrated with a concurrency control system and a garbage collection mechanism. We use HyPer-style MV-OCC,
 with delta-storage, newest-to-oldest and in-place updates. Currently only snapshot isolation is implemented, and thus there is no need for a validation phase yet. Read
 [this paper](https://15721.courses.cs.cmu.edu/spring2018/papers/06-mvcc2/p677-neumann.pdf) for more detail.
 
@@ -33,7 +33,7 @@ Here a `Miniblock` is how we store an entire column. The internal layout is as f
 Note that everything is padded to align to its own size, and every `Miniblock` is aligned to 8 bytes.
 
 ## Storage Layer Overview
-The storage engine is designed to have phsyical-level storage concepts only (bytes, pointers, etc.), and generally has no
+The storage engine is designed to have physical-level storage concepts only (bytes, pointers, etc.), and generally has no
 notion of SQL-level constructs such as types, constraints, varlen entries, etc., the notable exception to this being the
 primary key or tuple id column. Otherwise, the storage engine can be considered a key-value store that only stores
 fixed-length objects. This is to say that the storage engine will rely on external indexes and execution engine checks to
@@ -203,7 +203,7 @@ We do not implement the second data structure for the time being, and this resul
 Observe first that the commit process we have described is not atomic, and cannot be since a transaction can
 have arbitrarily large write sets. If a transaction begins while another transaction is in the process of
 changing the timestamps on its undo record, it could skip the committing version in an earlier read and see the
-committing version in a later readfrom the committing transaction, because the flipping hasn't taken place on the
+committing version in a later read from the committing transaction, because the flipping hasn't taken place on the
 first one but is completed on the second one. Alternatively, a transaction can read a previous version initially
 before the committing transaction flipped the and come back to the same tuple after the commit is complete,
 resulting in a unrepeatable read. This anomaly would have been discovered in the serializability check, but since
@@ -211,7 +211,7 @@ we did not implement it, we rely on a global shared lock to prevent this from ha
 transaction is allowed to start while another transaction is committing. (the HyPer implementation also has
 a global latch, just that they do not include flipping timestamps into the critical section.)
 
-On an abort, similarly the transction manager removes the transaction from the table of running transactions. In
+On an abort, similarly the transaction manager removes the transaction from the table of running transactions. In
 addition, however, all the changes from the transaction needs to be reverted. This can be done easily by iterating
 through the undo buffer of the transaction, copying the before-image into the latest version (undoing the change),
 and unlinking the records atomically from the version chain.
