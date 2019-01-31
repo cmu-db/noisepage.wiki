@@ -1,5 +1,6 @@
 ### Home
 * [Home](https://github.com/cmu-db/terrier/wiki)
+* [[New Student Guide]]
 
 ### Installation
 * [[System Setup]]
