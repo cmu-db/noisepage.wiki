@@ -4,7 +4,7 @@ The following is a guide for new students to get started on the **New DBMS** pro
 
 If you are a CMU student that is working with our research group, then please complete the following tasks:
 
-1. Ask Andy to add you to the `peloton-dev` mailing list.
+1. Ask Andy to add you to the `peloton-dev` mailing list. This will also subscribe you to the [db-seminar](https://mailman.srv.cs.cmu.edu/mailman/listinfo/db-seminar) mailing list for CMU-DB events.
 
 2. Ask Andy to add you to CMU-DB Slack channel. There are three channels relevant to the project:
     * `#general` -- The main discussion for the project. Post all development related questions here.
