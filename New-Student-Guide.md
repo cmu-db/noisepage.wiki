@@ -2,7 +2,7 @@ The following is a guide for new students to get started on the **New DBMS** pro
 
 ## Administrative
 
-If you are a student a CMU that is working with our research group, then please complete the following tasks:
+If you are a CMU student that is working with our research group, then please complete the following tasks:
 
 1. Ask Andy to add you to the `peloton-dev` mailing list.
 
