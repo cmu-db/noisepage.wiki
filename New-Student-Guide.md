@@ -1,0 +1,15 @@
+The following is a guide for new students to get started on the **New DBMS** project (formerly known as Peloton). 
+
+## Administrative
+
+If you are a student a CMU that is working with our research group, then please complete the following tasks:
+
+1. Ask Andy to add you to the `peloton-dev` mailing list.
+
+2. Ask Andy to add you to CMU-DB Slack channel. There are three channels relevant to the project:
+    * `#general` -- The main discussion for the project. Post all development related questions here.
+    * `#random` -- This for random DB / CS / CMU stuff.
+    
+3. If you need access to the team's testing and development machines, ask <a href="https://github.com/mbutrovich">Matt Butrovich</a> to create you an account.
+
+4. If you want a seat in the 9th floor lab (GHC 9022), please email <a href="http://csd.cs.cmu.edu/people/staff/jessica-packer">Jessica Packer</a> (CC Andy) to get a key. Please note that we have a limited number of seats in the lab so not everyone can get a spot. <b>Important:</b> Be sure to return the key before you leave CMU.
