@@ -30,14 +30,13 @@ Here a `Miniblock` is how we store an entire column. The internal layout is as f
 -------------------------------------------------------------------------------
 ```
 
-Note that everything is padded to align to its own size, and every `Miniblock` is aligned to 8 bytes.
+Note that everything is padded to align to its own size, and every `Miniblock` is aligned to 8 bytes. Be aware that we use least-significant byte order (LSB) within each byte if the bitmap. 
 
 ## Storage Layer Overview
 The storage engine is designed to have physical-level storage concepts only (bytes, pointers, etc.), and generally has no
-notion of SQL-level constructs such as types, constraints, varlen entries, etc., the notable exception to this being the
-primary key or tuple id column. Otherwise, the storage engine can be considered a key-value store that only stores
+notion of SQL-level constructs such as types, constraints, varlen entries, etc., and can be considered a key-value store that only stores
 fixed-length objects. This is to say that the storage engine will rely on external indexes and execution engine checks to
-enforce SQL level rules, and store physical pointers to objects within a varlen pool for varlen entries.
+enforce SQL level rules, and store physical pointers to objects for varlen entries.
 
 ## A Standardized Storage Layer Vocabulary
 
