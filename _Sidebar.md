@@ -16,6 +16,7 @@
 * [[Pull Request Process]]
 
 ### Design Docs
+* [[Catalogs]]
 * [[Storage Engine Design]]
 
 ### Tools
