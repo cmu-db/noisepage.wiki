@@ -30,8 +30,8 @@ See our [[Testing]] page for more details.
 ## Sanitizers
 We have the following CMake flags to enable [Google's Sanitizers](https://github.com/google/sanitizers):
 * `TERRIER_USE_ASAN`: Enables [AddressSanitizer](https://clang.llvm.org/docs/AddressSanitizer.html).
-* `TERRIER_USE_TSAN `: Enables [ThreadSanitizer](https://clang.llvm.org/docs/ThreadSanitizer.html).
-* `TERRIER_USE_UBSAN `: Enables [UndefinedBehaviorSanitizer](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html).
+* `TERRIER_USE_TSAN `: Enables [ThreadSanitizer](https://clang.llvm.org/docs/ThreadSanitizer.html) (currently untested).
+* `TERRIER_USE_UBSAN `: Enables [UndefinedBehaviorSanitizer](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html) (currently untested).
 
 You can enable Sanitizers by passing `-D<sanitizer flag>=ON` to CMake.
 
