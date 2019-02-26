@@ -79,6 +79,24 @@ fast. You need a `TupleAccessStrategy` to be able to initialize and interpret bl
 The `BlockLayout` is a read-only piece of meta data that describes the columns stored in the blocks and their sizes. It is essentially
 the value object we use to pass around information about a block.
 
+### VarlenEntry
+------
+A variable length value is stored in our system as a 16-byte column, which may or may include a pointer to a chunk of memory on the heap where the actual varlen value lives. This is 16 bytes because we potentially need to store an 8-byte pointer plus a 4-byte size field, and have to make sure all values are aligned when stored in columns. This is wasteful for smaller varlens, so we can choose to inline values instead of storing pointers. A
+diagram of how members are laid out in a `VarlenEntry` object:
+
+```
+---------------------------------------------------------------
+| size (4-byte) | prefix (4-byte) | pointer / suffix (8-byte) |
+---------------------------------------------------------------
+```
+
+The padding between the 4-byte size and 8 byte pointer is used to store the first 4 bytes of a varlen value, to facilitate potential fast filtering. Notice that the prefix is a copy, the varlen entry pointed to still has these bytes. In the case where size is less than or equal to 12, we are able to store the entire varlen value within this object and omit the pointer. The value is stored contiguously from the start of the prefix member, and the pointer field is used as a suffix. Note here that accessing prefix on an inlined value still returns the correct prefix in this setup, and a call to `Content()` preserves the semantics of the non-inlined version (it returns `Prefix()` if inlined).  Always access prefix and inline threshold using the provided function `InlineThreshold()` and `PrefixSize()` to avoid magic numbers.
+
+To create a `VarlenEntry`, use the static factory methods `VarlenEntry::Create` and `VarlenEntry::CreateInline`. The caller is responsible for checking which one should be used by comparing the size of the varlen with `InlineThreshold()`. The reason why we don't incorporate this checkin within the constructor is because, depending on whether the entry is inlined, the object either takes over ownership (if not inlined) or does not
+(if inlined), and having a split constructor forces programmers to think about this.
+
+A sign bit from the size field is used to keep track of whether the GC is allowed to deallocate the varlen entry's pointer value. A varlen entry could point to Arrow varlen buffer or a compressed block's dictionary, which cannot be freed by themselves. Simply call `NeedReclaim` to see if it needs to be reclaimed by the GC as a stand-alone entry. 
+
 ### DataTable
 ------
 In its current form, the `DataTable` is a simple "key"-value store that is also transactional and supports multi-versioning. The key is
