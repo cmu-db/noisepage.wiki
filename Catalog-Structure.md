@@ -26,7 +26,7 @@ An entry is a single row result from a lookup, with methods to access the column
 - An `AttributeHandle` provides access to pg_attribute. pg_attribute is per database. There is an entry (i.e. row) for every column in every table.
 - A `TypeHandle` provides access to pg_type. pg_type is per database, and records each available type.  pg_attribute has foreign key references to pg_type.
 - An `AttrDefHandle` provides access to pg_attrdef. pg_attrdef is per database and records default values (where defined) for attributes (i.e. columns).
-- A `ClassHandle` provides access to pg_class. pg_class is per database, and has a row for anything that is table like, e.g. tables, indexes etc. 
+- A `ClassHandle` provides access to pg_class. pg_class is per database, and has a row for anything that is table like, e.g. tables, indexes, etc.
 
-- A `TableHandle` provides a view equivalent to pg_tables, a simpler view  of  tables. The API here is different since there are multiple underlying tables. 
+- A `TableHandle` provides a view equivalent to pg_tables, a simpler view of tables. The API here is different since there are multiple underlying tables. 
 
