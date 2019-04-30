@@ -14,8 +14,8 @@ If you are a CMU student that is working with our research group, then please co
 
 Once you have an account, modify your .bashrc:
 ```
-http_proxy="http://proxy.pdl.cmu.edu:3128/"
-https_proxy="http://proxy.pdl.cmu.edu:3128/"
+export http_proxy="http://proxy.pdl.cmu.edu:3128/"
+export https_proxy="http://proxy.pdl.cmu.edu:3128/"
 ```
 
 4. If you want a seat in the 9th floor lab (GHC 9022), please email <a href="http://csd.cs.cmu.edu/people/staff/jessica-packer">Jessica Packer</a> (CC Andy) to get a key. Please note that we have a limited number of seats in the lab so not everyone can get a spot. <b>Important:</b> Be sure to return the key before you leave CMU.
