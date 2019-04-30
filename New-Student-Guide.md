@@ -10,6 +10,12 @@ If you are a CMU student that is working with our research group, then please co
     * `#general` -- The main discussion for the project. Post all development related questions here.
     * `#random` -- This for random DB / CS / CMU stuff.
     
-3. If you need access to the team's testing and development machines, ask <a href="https://github.com/mbutrovich">Matt Butrovich</a> to create you an account.
+3. If you need access to the team's testing and development machines, ask <a href="https://github.com/mbutrovich">Matt Butrovich</a> (on Slack) to create you an account.
+
+Once you have an account, modify your .bashrc:
+```
+http_proxy="http://proxy.pdl.cmu.edu:3128/"
+https_proxy="http://proxy.pdl.cmu.edu:3128/"
+```
 
 4. If you want a seat in the 9th floor lab (GHC 9022), please email <a href="http://csd.cs.cmu.edu/people/staff/jessica-packer">Jessica Packer</a> (CC Andy) to get a key. Please note that we have a limited number of seats in the lab so not everyone can get a spot. <b>Important:</b> Be sure to return the key before you leave CMU.
