@@ -14,7 +14,7 @@
 * [[Documentation]]
 * [[Testing]]
 * [[Pull Request Process]]
-* [Pull Request Czar Role]]
+* [[Pull Request Czar Role]]
 
 ### Design Docs
 * [[Catalogs]]
