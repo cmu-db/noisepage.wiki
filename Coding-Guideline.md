@@ -74,6 +74,10 @@ Doing this saves re-compilation time. As a rule of thumb, forward declare when p
 ------
 `TERRIER_ASSERT`s should be placed anywhere you believe there to be a runtime invariant that should be enforced, particularly at the start of a function body that has constraints on its input parameters. These serve as self-documenting code, and will help catch bugs if other developers call into your functions with invalid input.
 
+### Exceptions
+------
+C++ exceptions should only be thrown in "exceptional cases".  Specifically, it should only be thrown when the current code path needs to be completely aborted such as fatal errors where the program should terminate (internal exceptions) or the users request cannot proceed due to user input error (e.g. referenced a non-existent table).
+
 ### Globals
 ------
 Globals should almost never be used in our code base. They make dependencies hidden, namespaces polluted, and can cause unintentional link-time headaches for the less compiler-savvy.
