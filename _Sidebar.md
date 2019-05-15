@@ -19,6 +19,7 @@
 ### Design Docs
 * [[Catalogs]]
 * [[Storage Engine Design]]
+* [[Microbenchmarks, Dashboard and Jenkins]]
 
 ### Tools
 * [CLion](https://github.com/cmu-db/terrier/wiki/Develop-and-Debug-with-CLion)
