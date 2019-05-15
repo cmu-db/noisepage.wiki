@@ -31,8 +31,8 @@ Macro components:
 * PR pass/fail determination 
 
 Jenkins would continue to run as today. 
-* If data collection is via push, then scripts would be added to take data (after execution of a pull request job, or after a nightly job) and to push the data to the database. Push can easily push just the current job's data, but does require changes to the Jenkins pipelines (so may be harder to debug problems).
-* If pull is desired, then a cron job would be set up scan Jenkins and pull any new data. Can be completely external to Jenkins, so easy to do. However, pull needs to ensure that data is inserted only once. 
+* If data collection is via push, then scripts would be added to take data (after execution of a pull request job, or after a nightly job) and to push the data to the database. Push can easily push just the current job's data, but does require changes to the Jenkins pipelines (so may be harder to debug problems). It has not been determined if there is enough context to place the data from a push.
+* If pull is desired, then a cron job would be set up scan Jenkins and pull any new data. Can be completely external to Jenkins, so easy to do. However, pull needs to ensure that data is inserted only once. Pulling, one does know the hierarchy, i.e. the proper context for retrieved data.
 
 
 Database, with schemas for:
