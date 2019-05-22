@@ -25,6 +25,7 @@
 * [CLion](https://github.com/cmu-db/terrier/wiki/Develop-and-Debug-with-CLion)
 * [[Git]]
 * [[Docker]]
+* [[Valgrind]]
 
 ### Misc
 * [[CMake Details]]
