@@ -1,5 +1,3 @@
-## Valgrind
-
 Valgrind is useful for performing dynamic analysis. Valgrind tools can automatically detect many memory management and threading bugs, and profile Terrier in detail.
 
 ## Memory Leaks
