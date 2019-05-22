@@ -1,5 +1,3 @@
-# Docker
-
 ## Installation
 
 ### Getting Docker
