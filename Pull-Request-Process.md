@@ -13,7 +13,7 @@ In addition, you should verify that Doxygen builds the documentation correctly. 
 
 ### Continuous Integration
 
-We currently use [Travis](https://travis-ci.org/), [Jenkins](https://jenkins.io/) and [Coveralls](https://coveralls.io/) for our Continuous Integration.
+We currently use [Travis](https://travis-ci.org/), [Jenkins](https://jenkins.io/) and [Codecov](https://codecov.io/gh/cmu-db/terrier) for our Continuous Integration.
 
 - Travis quickly checks the code for formatting, style and best-practice issues.
 - If Travis passes, Jenkins will run the full test suite. Jenkins will then generate Coveralls data.
