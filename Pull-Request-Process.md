@@ -13,12 +13,12 @@ In addition, you should verify that Doxygen builds the documentation correctly. 
 
 ### Continuous Integration
 
-We currently use [Travis](https://travis-ci.org/), [Jenkins](https://jenkins.io/) and [Codecov](https://codecov.io/gh/cmu-db/terrier) for our Continuous Integration.
+We currently use [Travis](https://travis-ci.org/), [Jenkins](https://jenkins.io/), and [Codecov](https://codecov.io/gh/cmu-db/terrier) for our Continuous Integration.
 
 - Travis quickly checks the code for formatting, style and best-practice issues.
-- If Travis passes, Jenkins will run the full test suite. Jenkins will then generate Coveralls data.
+- If Travis passes, Jenkins will run the full test suite. Jenkins will then generate coverage data.
 
-We require all pull requests to pass Travis, Jenkins and Coveralls prior to merging.
+We require all pull requests to pass Travis, Jenkins, and Codecov prior to merging.
 
 ### Details
 
@@ -34,9 +34,9 @@ The checks run for each CI system are:
   - make unittest
   - make coveralls
   - make runbenchmark
-- Coveralls
-  - The overall coverage should not drop below 80%.
-  - Your PR should not drop coverage by more than 5%.
+- Codecov
+  - The overall coverage should not drop below 85%.
+  - Your PR should not drop coverage by more than 2%.
 
 To ensure that you pass the CI checks, run these commands before you commit. Note that you may need to `git add` any files that were modified.
 - make check-clang-tidy
