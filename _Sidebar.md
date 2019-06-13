@@ -19,6 +19,7 @@
 ### Design Docs
 * [[Catalogs]]
 * [[Storage Engine Design]]
+* [[Log Manager]]
 * [[Microbenchmarks, Dashboard and Jenkins]]
 
 ### Tools
