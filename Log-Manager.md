@@ -24,6 +24,10 @@ These tasks are managed through the [`DedicatedThreadRegistry`](https://github.c
 
 The `LogSerializerTask` is responsible for serializing the `LogRecord` received from transactions into a format that can be processed by log consumers. These serialized records are written into [buffers](https://github.com/cmu-db/terrier/blob/218d072a85f2f87453013cec3c743a6ead9a7aa9/src/include/storage/write_ahead_log/log_io.h#L78), which are handed over to consumers when full. We also extract the commit callbacks from commit records so that they can be called by the `DiskLogConsumerTask` when it guarantees the commit log is persisted in memory. In the case of the `DiskLogConsumerTask`, this means a format that can be written to disk, and then can be used to reconstruct the entire `LogRecord` during recovery.  
 
+## Periodical Processing
+
+The `LogSerializerTask` periodically serializes the logs by sleeping in a loop. The amount of time we sleep is a [settings defined interval](https://github.com/cmu-db/terrier/blob/218d072a85f2f87453013cec3c743a6ead9a7aa9/src/include/settings/settings_defs.h#L30). The reason serialization is done in the background and not as soon as logs are received is to reduce the amount of time a transaction spends interacting with the log manager
+
 ## Serialization Format
 
 A `LogRecord` is serialized into the following **recoverable** format depending on the record type:
@@ -76,6 +80,15 @@ After writing the log buffers to the file, the task will then persist the file i
 2. A settings defined threshold of memory written has been written since the last persist (default: 1MB)
 3. Someone calls `ForceFlush()` on the log manager
 4. The task is being shut down
+
+# Typical LogRecord flow
+
+To understand the flow of the log manager, below is an example of how a `LogRecord` goes from a transaction to persisted on disk:
+1. The `LogManager` receives buffers containing records from transactions via the `AddBufferToFlushQueue` method, and adds them to the serializer task's flush queue 
+2. The `LogSerializerTask` will periodically process and serialize buffers in its flush queue and hand them over to the consumer queue.
+3. When a buffer of logs is handed over to a consumer, the consumer will wake up and process the logs. In the case of the `DiskLogConsumerTask`, this means writing it to the log file.
+4. The `DiskLogConsumerTask` will persist the log file when the conditions mentioned in the `DiskLogConsumerTask` section are met.
+5. When the persist is done, the `DiskLogConsumerTask` will call the commit callbacks for any CommitRecords that were just persisted.
 
 # Future Work
 
