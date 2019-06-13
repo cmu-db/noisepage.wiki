@@ -63,3 +63,21 @@ A `LogRecord` is serialized into the following **recoverable** format depending 
 --------------------------------------------------------------------------------------------------------------
 ```
 
+# DiskLogConsumerTask
+
+The job of the `DiskLogConsumerTask` is to take logs serialized by the `LogSerializerTask` and persist them on disk. It is important to differentiate between writing to the log file and persisting to disk. Whenever the task thread's wait is interrupted, it will always write the buffers to the log file, but it will only persist the log file if some condition is met. The task will interrupt its wait and write the buffers to the log file if any of the following conditions are met:
+1. Someone calls `ForceFlush()` on the log manager
+2. We have received a new buffer through the consumer queue
+3. The task is being shut down
+4. The wait times out (see #1 below)
+
+After writing the log buffers to the file, the task will then persist the file if any of the following conditions are met: 
+1. A settings defined amount of time has passed (default: 20ms)
+2. A settings defined threshold of memory written has been written since the last persist (default: 1MB)
+3. Someone calls `ForceFlush()` on the log manager
+4. The task is being shut down
+
+# Future Work
+
+In the future, the `LogManager` will also be in-charge of sending logs over the network to replicas. This will most likely entail having a new `ReplicaLogConsumerTask` that mirrors the `DiskLogConsumerTask`, except instead of writing to disk, it will send the logs over network.
+
