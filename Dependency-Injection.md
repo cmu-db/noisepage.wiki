@@ -1,6 +1,4 @@
-### Introduction to DI
-------
-Ask us how we know, but Singletons, and hard-coded dependencies in general, do wonders to make a codebase hard to understand, hard to test, and hard to maintain.
+Singletons and hard-coded dependencies in general, do wonders to make a codebase hard to understand, hard to test, and hard to maintain.
 
 The solution is to use a specific style of coding to avoid having to deal with this. [Dependency Injection](http://boost-experimental.github.io/di/#what-is-dependency-injection) is a widely used paradigm in industry for this problem, and it is easier than it sounds.
 
