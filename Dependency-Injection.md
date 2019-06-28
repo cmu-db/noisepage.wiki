@@ -73,10 +73,10 @@ To sum it up, dependency injection states that object creation and the logic be 
 ------
 boost::di does not suit our exact needs. The primary issue is that its automatic scope deduction conflicts with our preference of pointers and `ManagedPointer`s . To circumvent this, we implemented a set of extensions to the boost::di framework in `src/include/di/di_help.h`. The primary modification is three new scopes:
 
-* 'TerrierSharedModule'
-* 'TerrierSingleton'
-* 'DisabledModule'
+* `TerrierSharedModule`
+* `TerrierSingleton`
+* `DisabledModule`
  
-All new scopes can inject types `T *` and `common::ManagedPointer<T>`. 'TerrierSharedModule' and 'TerrierSingleton' can also inject `const T &`. `TerrierSharedModule` is similar to the `shared` scope in boost::di, where all objects created from the same injector share the same instance, and the instance has life time the same as the injector. 'TerrierSingleton' has singleton scope, and the instance has the same life time as the application. 'DisabledModule' is a special scope that injects `nullptr. This means the module is turned off for many parts of the system (e.g. logging).
+All new scopes can inject types `T *` and `common::ManagedPointer<T>`. `TerrierSharedModule` and `TerrierSingleton` can also inject `const T &`. `TerrierSharedModule` is similar to the `shared` scope in boost::di, where all objects created from the same injector share the same instance, and the instance has life time the same as the injector. `TerrierSingleton` has singleton scope, and the instance has the same life time as the application. `DisabledModule` is a special scope that injects `nullptr`. This means the module is turned off for many parts of the system (e.g. logging).
 
 There are also two custom binding policies, `StrictBindingPolicy` and `TestBindingPolicy`. These are less important in making boost::di work and serve more as examples about how to customize boost::di's behavior. Read the code for details.
