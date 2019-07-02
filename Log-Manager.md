@@ -67,6 +67,13 @@ A `LogRecord` is serialized into the following **recoverable** format depending 
 --------------------------------------------------------------------------------------------------------------
 ```
 
+### AbortRecord
+```
+----------------------------------------------------------------------------------
+| redo record size (32-bit) | record type (8-bit) | txn_begin_timestamp (64-bit) |
+----------------------------------------------------------------------------------
+```
+
 # DiskLogConsumerTask
 
 The job of the `DiskLogConsumerTask` is to take logs serialized by the `LogSerializerTask` and persist them on disk. It is important to differentiate between writing to the log file and persisting to disk. Whenever the task thread's wait is interrupted, it will always write the buffers to the log file, but it will only persist the log file if some condition is met. The task will interrupt its wait and write the buffers to the log file if any of the following conditions are met:
