@@ -41,7 +41,7 @@ A `LogRecord` is serialized into the following **recoverable** format depending 
 ----------------------------------------------------------------------------------
 | num_cols (16-bit) | col_id1 (32-bit) | col_id2 (32-bit) |          ...         | 
 ----------------------------------------------------------------------------------
-|                           null_bitmap (variable-bit)                           | 
+| col_attr_size1 (8-bit) | col_attr_size2 (8-bit) | ... | null_bitmap (variable) | 
 ----------------------------------------------------------------------------------
 | val1 | val2 | val3_varlen_size (32-bit) | val3_varlen_content | val4 |   ...   |
 ----------------------------------------------------------------------------------
