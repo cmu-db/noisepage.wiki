@@ -4,6 +4,7 @@ automated failures by running the following checks and addressing any issues the
 
     make format
     make check-lint
+    make check-censored
     make check-clang-tidy
     make unittest
 
