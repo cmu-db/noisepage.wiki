@@ -5,7 +5,8 @@
 If you are not running natively on one of the above supported platforms:
 
 1. If you wish to do development on Terrier, the recommended approach is to use a VM running one of the supported OSes.
-1. If you merely wish to run Terrier, Docker may be used instead of a VM.
+2. If you merely wish to run Terrier, Docker may be used instead of a VM.
+3. CLion's Full Remote Mode allows you to have CLion running on your native OS, but compiling, executing and debugging will happen on Docker (or any remote ssh-accessible Linux host). // TODO(wanshenl) <-- ping me if you need to fight Docker to do this
 
 ## Toolchain
 * C++17-enabled compiler (GCC 7.0+ or Apple Clang 9.1+)
