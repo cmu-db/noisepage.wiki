@@ -1,6 +1,6 @@
 ## Supported Platforms
 * Ubuntu 18.04 (LTS)
-* macOS 10.13+
+* macOS 10.14+
 
 If you are not running natively on one of the above supported platforms:
 
@@ -9,9 +9,9 @@ If you are not running natively on one of the above supported platforms:
 3. CLion's Full Remote Mode allows you to have CLion running on your native OS, but compiling, executing and debugging will happen on Docker (or any remote ssh-accessible Linux host). // TODO(wanshenl) <-- ping me if you need to fight Docker to do this
 
 ## Toolchain
-* C++17-enabled compiler (GCC 7.0+ or Apple Clang 9.1+)
+* C++17-enabled compiler (GCC 7.0+ or Apple Clang 10.0+)
 * CMake 3.2+
-* LLVM 6.0+
+* LLVM 8.0+
 
 ## Ubuntu Setup
 
