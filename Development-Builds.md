@@ -27,7 +27,12 @@ See our [[Testing]] page for more details.
 * `check-lint`: Runs `cpplint.py` with our rules on the `src`, `benchmark`, and `test` folders and summarizes the results.
 * `format`: Runs `clang-format` with our rules on the `src`, `benchmark`, and `test` folders and fixes any issues.
 
-## Sanitizers
+### Memory Allocators
+We allow [jemalloc](https://github.com/jemalloc/jemalloc) to be linked to the project with the `TERRIER_USE_JEMALLOC` CMake flag. 
+
+You can enable jemalloc by passing `-DTERRIER_USE_JEMALLOC=ON` to CMake.
+
+### Sanitizers
 We have the following CMake flags to enable [Google's Sanitizers](https://github.com/google/sanitizers):
 * `TERRIER_USE_ASAN`: Enables [AddressSanitizer](https://clang.llvm.org/docs/AddressSanitizer.html).
 * `TERRIER_USE_TSAN `: Enables [ThreadSanitizer](https://clang.llvm.org/docs/ThreadSanitizer.html) (currently untested).
