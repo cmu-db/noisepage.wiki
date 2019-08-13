@@ -9,7 +9,7 @@
 		* For profiling: `Build type: RelWithDebInfo`
 		* For benchmarking: `Build type: Release`
 	* If you're on macOS and don't want to set them globally, add the following environment variables for each Profile:
-		* `LLVM_DIR=/usr/local/Cellar/llvm@6/6.0.1_1`
+		* `LLVM_DIR=LLVM_DIR=/usr/local/Cellar/llvm/8.0.1`
 		* `ASAN_OPTIONS=detect_container_overflow=0`
 * After CLion processes the CMake project files, choose your build target and profile from the drop-down menu at the top-right of the IDE and build.
 
