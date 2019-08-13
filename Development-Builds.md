@@ -27,11 +27,6 @@ See our [[Testing]] page for more details.
 * `check-lint`: Runs `cpplint.py` with our rules on the `src`, `benchmark`, and `test` folders and summarizes the results.
 * `format`: Runs `clang-format` with our rules on the `src`, `benchmark`, and `test` folders and fixes any issues.
 
-### Memory Allocators
-We allow [jemalloc](https://github.com/jemalloc/jemalloc) to be linked to the project with the `TERRIER_USE_JEMALLOC` CMake flag. Note that we have seen unusual behavior when combining jemalloc with AddressSanitizer and Valgrind. We recommend only enabling jemalloc for profiling/benchmarking on Release builds with sanitizers disabled.
-
-You can enable jemalloc by passing `-DTERRIER_USE_JEMALLOC=ON` to CMake.
-
 ### Sanitizers
 We have the following CMake flags to enable [Google's Sanitizers](https://github.com/google/sanitizers):
 * `TERRIER_USE_ASAN`: Enables [AddressSanitizer](https://clang.llvm.org/docs/AddressSanitizer.html).
@@ -42,6 +37,11 @@ You can enable Sanitizers by passing `-D<sanitizer flag>=ON` to CMake.
 
 ### Memcheck
 We have a `TERRIER_TEST_MEMCHECK` CMake flag to enable [Valgrind's Memcheck](http://valgrind.org/docs/manual/mc-manual.html) on the Google Test suite. You can enable it by passing `-DTERRIER_TEST_MEMCHECK=ON` to CMake.
+
+### Memory Allocators
+We allow [jemalloc](https://github.com/jemalloc/jemalloc) to be linked to the project with the `TERRIER_USE_JEMALLOC` CMake flag. Note that we have seen unusual behavior when combining jemalloc with AddressSanitizer and Valgrind. We recommend only enabling jemalloc for profiling/benchmarking on Release builds with sanitizers disabled.
+
+You can enable jemalloc by passing `-DTERRIER_USE_JEMALLOC=ON` to CMake.
 
 ### Continuous Integration
 
