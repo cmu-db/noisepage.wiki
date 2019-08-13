@@ -28,7 +28,7 @@ See our [[Testing]] page for more details.
 * `format`: Runs `clang-format` with our rules on the `src`, `benchmark`, and `test` folders and fixes any issues.
 
 ### Memory Allocators
-We allow [jemalloc](https://github.com/jemalloc/jemalloc) to be linked to the project with the `TERRIER_USE_JEMALLOC` CMake flag. 
+We allow [jemalloc](https://github.com/jemalloc/jemalloc) to be linked to the project with the `TERRIER_USE_JEMALLOC` CMake flag. Note that we have seen unusual behavior when combining jemalloc with AddressSanitizer and Valgrind. We recommend only enabling jemalloc for profiling/benchmarking on Release builds with sanitizers disabled.
 
 You can enable jemalloc by passing `-DTERRIER_USE_JEMALLOC=ON` to CMake.
 
