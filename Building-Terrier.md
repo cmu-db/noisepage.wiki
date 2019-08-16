@@ -6,7 +6,7 @@ For a build that has maximum performance, create a `Release` build by executing 
 
     mkdir release
     cd release
-    cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_WARNING_LEVEL=Production ..
+    cmake -DCMAKE_BUILD_TYPE=Release ..
     make -j4
 
 You will find a `terrier` binary under the `release` folder.
