@@ -16,8 +16,16 @@ There was a proof of concept of how to implement this from last spring.  However
 
 ## Challenges
 
-- Add index
+### Add index
+The primary challenge on `add index` is inserting existing data in a way that does not cause spurious failures in concurrent transactions while still ensuring a fully consistent index in the end.  This also implies that we should be able to guarantee that the operation will terminate at some point.
+
+Possible solution:  The lazy schema change implementation expected a system for forcing arbitrary validation or work during the commit section of a transaction.  We may be able to use this to allow concurrent transactions to do forward work during the process.
 
 - Concurrent Index DDL and Table DDL
+Since we plan on compiling key-building functions at index creation time, we need to ensure that visible functions are always in lock-step with the visible table.
+
+There are two possible solutions: 1) index DDL always grabs a write-lock on the indexed table, and 2) adding a shared-lock mechanism to tables.  The first solution is the simplest to implement and leverages existing code the most, but it greatly limits concurrency to one transaction at a time per table (even if only indexes are being modified).  The second solution allows more concurrency on indexing at the cost of more logic and checks elsewhere.
+
+Recommend solution (1) since the common case does not include concurrent DDL.
 
 - Maintaining logical-physical consistency
