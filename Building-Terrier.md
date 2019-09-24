@@ -11,7 +11,7 @@ For a build that has maximum performance, create a `Release` build by executing 
 
 You will find a `terrier` binary under the `release` folder.
 
-If CMake is unable to locate LLVM on macOS, set the `LLVM_DIR` environment variable:
+If CMake is unable to locate LLVM on macOS, set the `LLVM_DIR` environment variable before invoking CMake:
 
     LLVM_DIR=/usr/local/Cellar/llvm@8/8.0.1
 
