@@ -39,10 +39,18 @@ By convention, each namespace has an associated logging module. To add support f
 ## Controlling log level
 To change the log level for a specific logger, e.g. for my_logger
 
-`my_logger.set_level(spdlog::level::debug);`
+```c++
+my_logger->set_level(spdlog::level::debug);
+```
+
+For example, to enable trace logging for the `optimizer_logger`, use this snippet:
+
+```c++
+optimizer_logger->set_level(spdlog::level::trace);
+```
 
 ## Future
-* The macros used for logging e.g. STORAGE_LOG_TRACE, currently always result in a check on the logger's log level. The overhead is negligible, but could be eliminated completely by defining the macros to emit no code for selected build types, e.g. release builds.
+* The macros used for logging (e.g., `STORAGE_LOG_TRACE`) currently always result in a check on the logger's log level. The overhead is negligible, but could be eliminated completely by defining the macros to emit no code for selected build types, e.g. release builds.
 
 ## Troubleshooting
 1. Ensure that the logger being used has been initialized. For example,
