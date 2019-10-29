@@ -2,6 +2,8 @@ The following is a guide for new students to get started on the **New DBMS** pro
 
 To get started on the source code, first follow [[System Setup]] instructions. Then follow the [[Building Terrier]] instructions. You can then look for [beginner issues](/cmu-db/terrier/issues?q=is%3Aissue+is%3Aopen+label%3Abeginner).
 
+**Important:** Do **NOT** push new branches to the main [cmu-db](/cmu-db/terrier/) repository. Fork the repository to your personal account and do all of your development there.
+
 ## Administrative
 
 If you are a CMU student that is working with our research group, then please complete the following tasks:
