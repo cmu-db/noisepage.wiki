@@ -48,4 +48,16 @@ If you are not running natively on one of the above supported platforms:
     ```
     If you encounter permissions issues, run `brew doctor` and follow the instructions.
 
-4. Proceed to [[Building Terrier]].
+4. Define environment variables:
+
+macOS requires some environment variables to be defined to build Terrier. You can define these in your shell if you only work at the command line, but it's generally better to set them with `launchctl` at login so all applications (read: CLion) see these environment variables. The easiest way to accomplish this is with Automator.
+* Launch Automator and create a new Application.
+* In the list of Actions, select Run Shell Script.
+* Define the script as follows, and then save your application anywhere you'd like:
+```
+launchctl setenv LLVM_DIR /usr/local/Cellar/llvm@8/8.0.1
+launchctl setenv ASAN_OPTIONS detect_container_overflow=0
+```
+* Go to System Preferences > Users & Groups > Login Items and add your newly created application to run at login. After logging into your system, the `LLVM_DIR` and `ASAN_OPTIONS` environment variables will now be defined for all launched applications.
+
+5. Proceed to [[Building Terrier]].
