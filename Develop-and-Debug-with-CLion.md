@@ -11,7 +11,7 @@
 
 ### Customization
 These are optional changes but will make CLion's behavior more consistent with our CI process.
-* Go to `File > Settings...` (`CLion > Preferences...` on macOS) and then `Editor > Inspections > C/C++ > General > Clang-Tidy`. Uncheck `Use IDE settings`. This will force CLion to use the project's `.clang-tidy` file for real-time inspections. Click the link for `Specify Clang-Tidy executable` and point it to the binary installed by `packages.sh`. The default CLion-bundled version which may provide different warnings.
+* Go to `File > Settings...` (`CLion > Preferences...` on macOS) and then `Editor > Inspections > C/C++ > General > Clang-Tidy`. Uncheck `Use IDE settings`. This will force CLion to use the project's `.clang-tidy` file for real-time inspections. Click the link for `Specify Clang-Tidy executable` and point it to the binary installed by `packages.sh`. The default CLion-bundled version may provide different warnings.
 * Go to `File > Settings...` (`CLion > Preferences...` on macOS) and then `Editor > Code Style`. Check "Enable ClangFormat with clangd server`. This will force CLion to use the project's `.clang-format` file for formatting operations.
 
 ### Debug
