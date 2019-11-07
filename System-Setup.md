@@ -55,7 +55,7 @@ macOS requires some environment variables to be defined to build Terrier. You ca
 * In the list of Actions, select Run Shell Script.
 * Define the script as follows, and then save your application anywhere you'd like:
 ```
-launchctl setenv LLVM_DIR /usr/local/Cellar/llvm@8/8.0.1
+launchctl setenv LLVM_DIR /usr/local/Cellar/llvm@8/8.0.1_1
 launchctl setenv ASAN_OPTIONS detect_container_overflow=0
 ```
 * Go to System Preferences > Users & Groups > Login Items and add your newly created application to run at login. After logging into your system, the `LLVM_DIR` and `ASAN_OPTIONS` environment variables will now be defined for all launched applications.
