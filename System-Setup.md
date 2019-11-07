@@ -13,6 +13,9 @@ If you are not running natively on one of the above supported platforms:
 * CMake 3.2+
 * LLVM 8.0+
 
+## IDE
+We highly recommend using [CLion](https://www.jetbrains.com/clion/) for developing on the Terrier project. It has native support for CMake, clang-tidy, clang-format, GDB/LLDB, and Google Test, all of which we rely on for development. It will work out of the box, but see our [wiki page about CLion](https://github.com/cmu-db/terrier/wiki/Develop-and-Debug-with-CLion) for the best configuration settings for Terrier.
+
 ## Ubuntu Setup
 
 1. Clone the Terrier repository:
