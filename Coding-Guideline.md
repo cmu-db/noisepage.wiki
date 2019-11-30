@@ -84,6 +84,10 @@ Globals should almost never be used in our code base. They make dependencies hid
 
 With the exception of debug logging and other developer tools wrapped behind macros, you should NOT use a global. Stateless functions should be written as static methods under utility classes, and global variables avoided, and instead passed around as arguments.
 
+### Prefer `constexpr` to `#define`
+------
+When defining a constant or a simple macro, you should use `constexpr`. This gives the benefits of proper scoping, stricter compilation checks, and more reasonable error output.
+
 ### The "Wall of Text"
 ------
 A "Wall of Text" is a dense, unstructured piece of code with few or no paragraph breaks. Here is an example extracted from our old codebase, verbatim:
