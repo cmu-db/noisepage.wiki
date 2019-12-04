@@ -27,6 +27,7 @@
 * [[Git]]
 * [[Docker]]
 * [[Valgrind]]
+* [[Jenkins]]
 
 ### Misc
 * [[CMake Details]]
