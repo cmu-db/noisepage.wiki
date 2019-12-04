@@ -26,9 +26,9 @@ Jenkins operation is driven by `Jenkinsfile` in the repository.  In order to cre
 ## Preparing new nodes to host Jenkins workers
 Our Jenkins environment uses the [Self-Organizing Swarm Modules](https://plugins.jenkins.io/swarm) plugin which makes it very easy to bootstrap new Jenkins worker nodes, whether physical or virtual machines.  The process for the various environments is as follows:
 
-1. a script for configuring Linux systems that will host Docker containers can be found in `script/jenkins/jenkins-docker-setup.sh` in the repository.  Note that it contains some assumptions about the environment, including the location of the prepared Docker image described below.
+1. a script for configuring Linux systems that will host Docker containers can be found in `script/jenkins/docker-agent-setup.sh` in the repository.  Note that it contains some assumptions about the environment, including the location of the prepared Docker image described below.
 
-1. a script for configuring Linux systems running builds on bare metal for benchmarking purposes can be found in `script/jenkins/benchmarker-setup.sh` in the repository.  Note that it also contains some assumptions about the environment that it will run in.
+1. a script for configuring Linux systems running builds on bare metal for benchmarking purposes can be found in `script/jenkins/bench-agent-setup.sh` in the repository.  Note that it also contains some assumptions about the environment that it will run in.
 
 1. preparing macOS hosts to run Jenkins agent virtual machines is a bit more of a manually intensive process and involves:
    1. installation of VMware Fusion on the host
