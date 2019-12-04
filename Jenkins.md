@@ -30,10 +30,12 @@ Our Jenkins environment uses the [Self-Organizing Swarm Modules](https://plugins
 
 1. a script for configuring Linux systems running builds on bare metal for benchmarking purposes can be found in `script/jenkins/bench-agent-setup.sh` in the repository.  Note that it also contains some assumptions about the environment that it will run in.
 
-1. preparing macOS hosts to run Jenkins agent virtual machines is a bit more of a manually intensive process and involves:
-   1. installation of VMware Fusion on the host
-   1. creation of a template image that will be used to instantiate actual worker VMs, including installation of the `swarm.sh` and `halt.sh` scripts (`script/jenkins/swarm.sh` and `script/jenkins/halt.sh` in the repository)
-   1. installation of VM supervisor script (`script/jenkins/vmware_startup.sh` in the repository) on the host(s) that will run the worker VMs
+Preparing macOS hosts to run Jenkins agent virtual machines is a bit more of a manually intensive process and involves:
+1. installation of VMware Fusion on the host
+1. creation of a template image that will be used to instantiate actual worker VMs, including installation of:
+   1. Command Line Tools for Xcode
+   1. the `swarm.sh` and `halt.sh` scripts (`script/jenkins/swarm.sh` and `script/jenkins/halt.sh` in the repository)
+1. installation of VM supervisor script (`script/jenkins/vmware_startup.sh` in the repository) on the host(s) that will run the worker VMs
 
 
 ## Preparing Docker images to run as Jenkins workers
