@@ -39,11 +39,11 @@ Preparing macOS hosts to run Jenkins agent virtual machines is a bit more of a m
 
 
 ## Preparing Docker images to run as Jenkins workers
-The following steps (required, unless specified otherwise) describe the preparation of images from the Docker hub as build workers since the default images from are so minimal:
+The following steps (required, unless specified otherwise) describe the preparation of images from the Docker hub as build workers since the default images are so minimal:
 
 1. pull and run an image of the type you want to configure, e.g.,
    ```
-   docker run -it --name jenkins-prep ubuntu:xenial
+   docker run -it --name jenkins-prep ubuntu:bionic
    ```
 1. install any prerequisite packages that are needed for `script/installation/packages.sh` to run, e.g.
    ```
@@ -62,5 +62,5 @@ The following steps (required, unless specified otherwise) describe the preparat
    ```
 1. exit the container and save your work, e.g.,
    ```
-   docker commit jenkins-prep ubuntu:xenial
+   docker commit jenkins-prep ubuntu:bionic
    ```
