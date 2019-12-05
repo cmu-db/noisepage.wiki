@@ -34,7 +34,7 @@ Preparing macOS hosts to run Jenkins agent virtual machines is a bit more of a m
 1. installation of VMware Fusion on the host
 1. creation of a template image that will be used to instantiate actual worker VMs, including installation of:
    1. Command Line Tools for Xcode
-   1. the `swarm.sh` and `halt.sh` scripts (`script/jenkins/swarm.sh` and `script/jenkins/halt.sh` in the repository)
+   1. the `swarm.sh` script (`script/jenkins/swarm.sh` in the repository)
 1. installation of VM supervisor script (`script/jenkins/vmware_startup.sh` in the repository) on the host(s) that will run the worker VMs
 
 
