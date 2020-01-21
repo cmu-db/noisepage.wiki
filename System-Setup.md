@@ -6,7 +6,7 @@ If you are not running natively on one of the above supported platforms:
 
 1. If you wish to do development on Terrier, the recommended approach is to use a VM running one of the supported OSes.
 2. If you merely wish to run Terrier, Docker may be used instead of a VM.
-3. CLion's Full Remote Mode allows you to have CLion running on your native OS, but compiling, executing and debugging will happen on Docker (or any remote ssh-accessible Linux host). // TODO(wanshenl) <-- ping me if you need to fight Docker to do this
+3. If you are on Windows, CLion has [support](https://www.jetbrains.com/help/clion/how-to-use-wsl-development-environment-in-clion.html) for WSL2. This requires your version of Windows to have Hyper-V support (at the time of writing, this means Windows Pro, Enterprise, or Education). You can obtain [Windows Education](https://www.cmu.edu/computing/software/all/operating-systems/windows.html) from Carnegie Mellon. Older versions of CLion had support for WSL1, if you are able to find those. Remember that Docker remains an option.
 
 ## Toolchain
 * C++17-enabled compiler (GCC 7.0+ or Apple Clang 10.0+)
