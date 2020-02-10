@@ -16,7 +16,7 @@ There are lots of guides and documents on the internet, but there are too many a
 * discard your change **forever** with dynamic selection: git checkout -p -- `<file>`
 
 ### Stash or how to save your precious work
-Stash is very useful. For example, your will use it before/after (push/pop) merge/rebase action 
+Stash is very useful. For example, you will use it before/after (push/pop) merge/rebase action 
 * Push pending update on the stack: git stash
 * Get back your update: git stash pop
 * view content of your stash: git stash show -p `stash@\{0\}`
