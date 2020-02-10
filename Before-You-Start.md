@@ -69,7 +69,7 @@ We recommend you use an IDE for this project. A good one to use would be CLion. 
 
 You should use a debugger to find any bugs where possible. Your IDE should come equipped with one.
 
-If your program behaves in "mysterious" (a.k.a. "non-deterministic" ways), `valgrind` is your friend. It can automatically detect many memory management and threading bugs. In particular, its `memcheck` tool is useful for finding illegal accesses to memory, uninitialized reads and much more. Check out this [blog post](http://billiob.net/blog//20140330_vgdb.html) on the interaction between GDB and Valgrind.
+If your program behaves in "mysterious" (a.k.a. "non-deterministic" ways), `valgrind` is your friend. It can automatically detect many memory management and threading bugs. In particular, its `memcheck` tool is useful for finding illegal accesses to memory, uninitialized reads and much more. Check out this [blog post](https://web.archive.org/web/20161029230259/http://billiob.net/blog//20140330_vgdb.html) on the interaction between GDB and Valgrind.
 
 It is a good habit to make sure that the code passes all the memchecked unit tests every time you commit a set of changes with `git`.
 
