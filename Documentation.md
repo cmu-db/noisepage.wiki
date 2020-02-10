@@ -11,7 +11,7 @@ We expect the code base to be well documented with three types of documentation,
 ## Doxygen Docs
 (More TBD)
 
-We require all public APIs to be documented with [doxygen](https://www.stack.nl/~dimitri/doxygen/manual/docblocks.html). Doxygen comments should be javadoc style, with descriptive comments describing the code behavior and contracts, at the top of each public function, class and method. Doxygen comments should not include implementation details, but rather establishes behavioral contracts, with the exception of performance (it is okay to mention that something can be slow, even if it being slow is an implementation detail that can change). This will be enforced automatically on our CI builds.
+We require all public APIs to be documented with [doxygen](http://doxygen.nl/manual/docblocks.html). Doxygen comments should be javadoc style, with descriptive comments describing the code behavior and contracts, at the top of each public function, class and method. Doxygen comments should not include implementation details, but rather establishes behavioral contracts, with the exception of performance (it is okay to mention that something can be slow, even if it being slow is an implementation detail that can change). This will be enforced automatically on our CI builds.
 
 (TODO: describe the checks on Travis here)
 
