@@ -55,7 +55,7 @@ The following steps (required, unless specified otherwise) describe the preparat
    groupadd -g 115 jenkins && useradd -u 106 -g 115 -c jenkins jenkins && echo 'jenkins ALL=(ALL)       NOPASSWD: ALL' > /etc/sudoers.d/jenkins
    ```
    **NOTE: the numbers specified above must exactly match the actual uid and gid of the jenkins user on the server system in order for the Docker containers to work when invoked from Jenkins**
-1. *(optional)* prepopulate the image with prerequisite software packages from `packages.sh` do avoid delays fetching software or errors from unavailability of mirrors.  This can be accomplished by either cut and pasting the appropriate sections from `packages.sh` or simply creating a copy of that script in the container and running it there.  The latter option has the benefit of revealing problems before Jenkins attempts to run the script in a real build.
+1. *(optional)* prepopulate the image with prerequisite software packages from `packages.sh` to avoid delays fetching software or errors from unavailability of mirrors.  This can be accomplished by creating a copy of that script in the container and running it there.
 1. *(optional)* clean up any residual package files to save a little on disk space, e.g.,
    ```
    apt-get clean
