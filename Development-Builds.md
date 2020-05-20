@@ -37,7 +37,7 @@ You can enable jemalloc by passing `-DTERRIER_USE_JEMALLOC=ON` to CMake.
 
 ### Continuous Integration
 
-Pull requests are run through travis-ci and Jenkins for continuous integration.  You can avoid
+Pull requests are run through Jenkins for continuous integration.  You can avoid
 build failures by running the following checks before submitting your pull request:
 
     make format
