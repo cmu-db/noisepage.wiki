@@ -14,22 +14,12 @@ In addition, you should verify that Doxygen builds the documentation correctly. 
 
 ### Continuous Integration
 
-We currently use [Travis](https://travis-ci.org/), [Jenkins](https://jenkins.io/), and [Codecov](https://codecov.io/gh/cmu-db/terrier) for our Continuous Integration.
-
-- Travis quickly checks the code for formatting, style and best-practice issues.
-- If Travis passes, Jenkins will run the full test suite. Jenkins will then generate coverage data.
-
-We require all pull requests to pass Travis, Jenkins, and Codecov prior to merging.
+We currently use [Jenkins](https://jenkins.io/) and [Codecov](https://codecov.io/gh/cmu-db/terrier) for our Continuous Integration. We require all pull requests to pass Jenkins and Codecov prior to merging.
 
 ### Details
 
 The checks run for each CI system are:
 
-- Travis CI
-  - make check-clang-tidy
-  - make check-format
-  - make check-lint
-  - doxygen
 - Jenkins
   - make
   - make unittest
