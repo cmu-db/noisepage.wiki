@@ -97,18 +97,18 @@
     sudo apt-get install **[OUTPUT]**
     ```
 **OLTPBench Machine:**
-- Load Tables
+- Load tables
    - ```bash
      ant execute -Dconfig=./config/noisepage_tpcc_config.xml -Dbenchmark=tpcc -Dexecute=false -Dload=true -Dcreate=true -Dextra="-histograms"
      ```
 **Terrier Machine:**
-- Do one of the following (NOTE: **perf** is the preferred method as it provides accurate symbols):
-  - Use perf: ``/usr/bin/perf record --freq=997 --call-graph dwarf -q -p `pgrep terrier` ``
+- Do one of the following (NOTE: **perf** is the preferred method as it provides accurate symbols)
+  - Attach perf profiler: ``/usr/bin/perf record --freq=997 --call-graph dwarf -q -p `pgrep terrier` ``
   - Attach bcc profiler: ``sudo profile-bpfcc -adf -F 99 -p `pgrep terrier` > ~/tpcc.profile``
   - Profile offcputime with bcc: ``sudo offcputime-bpfcc -df -p `pgrep terrier` > ~/tpcc.offcpu``
 
 **OLTPBench Machine:**
-- Run Workload
+- Run workload
    - ```bash
      ant execute -Dconfig=./config/noisepage_tpcc_config.xml -Dbenchmark=tpcc -Dexecute=true -Dload=false -Dcreate=false -Dextra="-histograms"
      ```
