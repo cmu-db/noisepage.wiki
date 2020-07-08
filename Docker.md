@@ -20,20 +20,21 @@ See [Docker CE](https://www.docker.com/community-edition) if additional informat
 1. Launch Docker.
 2. From the folder containing the Dockerfile, build the Docker image.
     - `docker build -t cmu-db/terrier .`
+    - docker will load your local repo into a `/repo` directory in the image
 
 ## Usage
 
 1. Run the Docker image: `docker run -itd --name build cmu-db/terrier`
-2. Clone into the image: `docker exec build git clone https://github.com/cmu-db/terrier.git /repo`
 3. Run CMake:
   - `docker exec build mkdir -p /repo/build`
-  - `docker exec -w /repo/build build cmake ..`
-  - `docker exec -w /repo/build build make`
-  - `docker exec -w /repo/build build make unittest`
+  - `docker exec build cmake ..`
+  - `docker exec build make`
+  - `docker exec build make unittest`
 
 You can interact with the Docker image with
 - single commands: `docker exec [-w WORKING_DIRECTORY] build BASH_COMMAND`
 - interactive: `docker exec -it build bash`
+- by default, the docker image starts in the `/repo/build` directory
 
 
 **Note: The below step DELETES all the work you have on Docker.**
