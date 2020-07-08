@@ -143,4 +143,4 @@ Choose a path based on the tool used
     sudo mkdir /mnt/ramdisk
     sudo mount -t tmpfs -o rw,size=32G tmpfs /mnt/ramdisk 
     ```
-
+- Make sure to at least stop your instances after you are done profiling to avoid wasting credits
