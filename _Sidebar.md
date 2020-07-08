@@ -13,6 +13,7 @@
 * [[Debug Logging]]
 * [[Documentation]]
 * [[Testing]]
+* [[Profiling on EC2]]
 * [[Pull Request Process]]
 * [[Pull Request Czar Role]]
 
