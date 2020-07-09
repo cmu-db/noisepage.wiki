@@ -26,7 +26,6 @@ See [Docker CE](https://www.docker.com/community-edition) if additional informat
 
 1. Run the Docker image: `docker run -itd --name build cmu-db/terrier`
 3. Run CMake:
-  - `docker exec build mkdir -p /repo/build`
   - `docker exec build cmake ..`
   - `docker exec build make`
   - `docker exec build make unittest`
