@@ -1,5 +1,5 @@
 ## Choosing Instances:
-- Create 2 Ubuntu 20.04 server instances on c5.9x large boxes
+- Create 2 Ubuntu 20.04 server instances on c5d.9xlarge boxes
   - Specify CPU options such that you use 1 thread per core
   - Up storage to 60 GB
   - Keep General Purpose SSD
