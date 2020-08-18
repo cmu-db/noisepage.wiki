@@ -1,5 +1,5 @@
 ## Choosing Instances:
-- Create 2 Ubuntu 20.04 server instances on c5d.9xlarge boxes
+- Create 2 Ubuntu 20.04 server instances on c5.9xlarge boxes
   - Specify CPU options such that you use 1 thread per core
   - Up storage to 60 GB
   - Keep General Purpose SSD
@@ -78,7 +78,7 @@
 - Startup Terrier (if you do not want to log to Ramdisk, remove the log_file_path flag below)  
    - ```bash
      sudo rm /mnt/ramdisk/wal.log 
-     ./terrier -connection_thread_count=200 -log_file_path=/mnt/ramdisk/wal.log
+     ./terrier -connection_thread_count=200 -wal_file_path=/mnt/ramdisk/wal.log
      ```
 - Get debug symbols from used packages in Terrier using the RUNNING_PID_OF_TERRIER
    - ```bash
