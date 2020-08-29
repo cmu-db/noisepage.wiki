@@ -1,5 +1,6 @@
 ### Licensing
 * CLion: Use CMU .edu email to get free, renewable 1-year license for [CLion Professional Edition](https://www.jetbrains.com/student/)
+	* If you are having trouble getting a license with your andrew.cmu.edu email account, try creating an email alias and using that: https://www.cmu.edu/computing/services/comm-collab/email-calendar/how-to/emailalias.html
 
 ### Setup
 * In CLion, select **Check out from Version Control > Git**, clone the repository. Alternatively, if you've already cloned the repository, choose **Open** and select the top level project directory.
