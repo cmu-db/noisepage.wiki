@@ -61,4 +61,4 @@ launchctl setenv ASAN_OPTIONS detect_container_overflow=0
 ```
 * Go to System Preferences > Users & Groups > Login Items and add your newly created application to run at login. After logging into your system, the `LLVM_DIR` and `ASAN_OPTIONS` environment variables will now be defined for all launched applications.
 
-5. Proceed to [[Building Terrier]].
+4. Proceed to [[Building Terrier]].
