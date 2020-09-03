@@ -47,7 +47,7 @@ The following steps (required, unless specified otherwise) describe the preparat
    ```
 1. install any prerequisite packages that are needed for `script/installation/packages.sh` to run, e.g.
    ```
-   apt-get -qq update && apt-get -qq -y --no-install-recommends install python-dev lsb-release sudo tzdata
+   apt-get -qq update && apt-get -qq -y --no-install-recommends install python-dev lsb-release sudo tzdata && apt-get -qq -y clean
    ```
    Some trial and error might be required to determine this list of prerequisites for a particular platform.
 1. add a user and group `jenkins` and grant all `sudo` privileges
@@ -56,10 +56,6 @@ The following steps (required, unless specified otherwise) describe the preparat
    ```
    **NOTE: the numbers specified above must exactly match the actual uid and gid of the jenkins user on the host system in order for the Docker containers to work when invoked from Jenkins**
 1. *(optional)* prepopulate the image with prerequisite software packages from `packages.sh` to avoid delays fetching software or errors from unavailability of mirrors.  This can be accomplished by creating a copy of that script in the container and running it there.
-1. *(optional)* clean up any residual package files to save a little on disk space, e.g.,
-   ```
-   apt-get clean
-   ```
 1. exit the container and save your work, e.g.,
    ```
    docker commit jenkins-prep ubuntu:bionic
