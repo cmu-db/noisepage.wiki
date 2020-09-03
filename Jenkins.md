@@ -47,7 +47,7 @@ The following steps (required, unless specified otherwise) describe the preparat
    ```
 1. install any prerequisite packages that are needed for `script/installation/packages.sh` to run, e.g.
    ```
-   apt-get -qq update && apt-get -qq -y --no-install-recommends install python-dev lsb-release sudo
+   apt-get -qq update && apt-get -qq -y --no-install-recommends install python-dev lsb-release sudo tzdata
    ```
    Some trial and error might be required to determine this list of prerequisites for a particular platform.
 1. add a user and group `jenkins` and grant all `sudo` privileges
