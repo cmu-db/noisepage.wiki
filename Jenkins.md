@@ -52,7 +52,7 @@ The following steps (required, unless specified otherwise) describe the preparat
    Some trial and error might be required to determine this list of prerequisites for a particular platform.
 1. add a user and group `jenkins` and grant all `sudo` privileges
    ```
-   groupadd -g 99 jenkins && useradd -u 99 -g 99 -c jenkins jenkins && echo 'jenkins ALL=(ALL)       NOPASSWD: ALL' > /etc/sudoers.d/jenkins
+   groupadd -g 99 jenkins && useradd -m -u 99 -g 99 -c jenkins jenkins && echo 'jenkins ALL=(ALL)       NOPASSWD: ALL' > /etc/sudoers.d/jenkins
    ```
    **NOTE: the numbers specified above must exactly match the actual uid and gid of the jenkins user on the host system in order for the Docker containers to work when invoked from Jenkins**
 1. *(optional)* prepopulate the image with prerequisite software packages from `packages.sh` to avoid delays fetching software or errors from unavailability of mirrors.  This can be accomplished by creating a copy of that script in the container and running it there.
