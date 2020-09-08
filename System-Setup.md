@@ -9,7 +9,7 @@ If you are not running natively on one of the above supported platforms:
 3. If you are on Windows, CLion has [support](https://www.jetbrains.com/help/clion/how-to-use-wsl-development-environment-in-clion.html) for WSL2. This requires your version of Windows to have Hyper-V support (at the time of writing, this means Windows Pro, Enterprise, or Education). You can obtain [Windows Education](https://www.cmu.edu/computing/software/all/operating-systems/windows.html) from Carnegie Mellon. Older versions of CLion had support for WSL1, if you are able to find those. Remember that Docker remains an option.
 
 ## Toolchain
-* C++17-enabled compiler (GCC 7.0+ or Clang 8.0+) -- note that AppleClang is currently not supported.
+* C++17-enabled compiler (GCC 7.0+ or Clang 8.0+) -- note that AppleClang is currently **not supported**.
 * CMake 3.2+
 * LLVM 8.0+
 
