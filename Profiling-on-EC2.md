@@ -90,7 +90,7 @@
      sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys F2EDC64DC5AEE1F6B9C621F0C8CAB6595FDFF622
      sudo apt-get update
      sudo apt install debian-goodies
-     find-dbgsym-packages **[RUNNING_PID_OF_TERRIER]**
+     find-dbgsym-packages $(pidof terrier)
      ```
 - Get debug symbols from remaining packages by taking last line of `OUTPUT` from previous command and doing:
   - ```bash
