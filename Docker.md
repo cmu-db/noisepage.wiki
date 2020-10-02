@@ -19,12 +19,12 @@ See [Docker CE](https://www.docker.com/community-edition) if additional informat
 
 1. Launch Docker.
 2. From the folder containing the Dockerfile, build the Docker image.
-    - `docker build -t cmu-db/terrier .`
+    - `docker build -t cmu-db/noisepage .`
     - docker will load your local repo into a `/repo` directory in the image
 
 ## Usage
 
-1. Run the Docker image: `docker run -itd --name build cmu-db/terrier`
+1. Run the Docker image: `docker run -itd --name build cmu-db/noisepage`
 3. Run CMake:
   - `docker exec build cmake ..`
   - `docker exec build make`
