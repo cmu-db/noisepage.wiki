@@ -21,6 +21,7 @@
 * [[Catalogs]]
 * [[Storage Engine Design]]
 * [[Log Manager]]
+* [[Messenger]]
 * [[Microbenchmarks, Dashboard and Jenkins]]
 
 ### Tools
