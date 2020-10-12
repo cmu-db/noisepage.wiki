@@ -1,5 +1,5 @@
 ## Supported Platforms
-* Ubuntu 18.04 (LTS)
+* Ubuntu 20.04 (LTS)
 * macOS 10.14+
 
 If you are not running natively on one of the above supported platforms:
