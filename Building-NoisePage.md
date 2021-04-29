@@ -1,4 +1,4 @@
-The following instructions are for building Terrier from the command line. If you'd like to use an IDE (**strongly recommended** for development), please see our [CLion instructions](https://github.com/cmu-db/terrier/wiki/Develop-and-Debug-with-CLion).
+The following instructions are for building NoisePage from the command line. If you'd like to use an IDE (**strongly recommended** for development), please see our [CLion instructions](https://github.com/cmu-db/terrier/wiki/Develop-and-Debug-with-CLion).
 
 If you are a developer, please see our [[Development Builds]] page. For debuggers to provide useful diagnostic information, a `Debug` build is required.  
 
@@ -9,4 +9,4 @@ For a build that has maximum performance, create a `Release` build by executing 
     cmake -DCMAKE_BUILD_TYPE=Release ..
     make -j4
 
-You will find a `terrier` binary under the `release` folder.
+You will find a `noisepage` binary under the `release` folder.
